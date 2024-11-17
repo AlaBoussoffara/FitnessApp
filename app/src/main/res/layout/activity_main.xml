@@ -5,15 +5,158 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:onClick="nutrition"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
+    <Button
+        android:id="@+id/buttonProfile"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginBottom="30dp"
+        android:onClick="profile"
+        android:text="Profile"
+        app:layout_constraintBottom_toTopOf="@+id/buttonFitnessNews"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/buttonNutrition"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="30dp"
+        android:text="Nutrition"
+        app:layout_constraintBottom_toTopOf="@+id/buttonNearMe"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/buttonNearMe"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="100dp"
+        android:onClick="nearMe"
+        android:text="Near Me"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/buttonFitnessNews"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="50dp"
+        android:layout_marginBottom="100dp"
+        android:onClick="fitnessNews"
+        android:text="Fitness News"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="400dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="moreInfo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.codingweeks.fitnessapp.CustomProgressBar
+                    android:id="@+id/customProgressBar1"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp" />
+
+                <com.codingweeks.fitnessapp.CustomProgressBar
+                    android:id="@+id/customProgressBar2"
+                    android:layout_width="200dp"
+                    android:layout_height="200dp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/textViewCaloriesIntake"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Calories Intake"
+                    android:textAlignment="center"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/textViewCaloriesBurned"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Calories Burned"
+                    android:textAlignment="center"
+                    android:textSize="15sp" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/textViewBMI"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="50dp"
+                    android:text="BMI:" />
+
+                <TextView
+                    android:id="@+id/textViewBMIValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="50dp"
+                    android:text="23" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/textViewSteps"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Steps today:" />
+
+                <TextView
+                    android:id="@+id/textViewStepsValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="1785" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/textViewMoreInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="50dp"
+                    android:layout_span="2"
+                    android:text="Tab For More Details"
+                    android:textAlignment="center"
+                    android:textSize="20sp" />
+            </TableRow>
+        </TableLayout>
+
+    </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

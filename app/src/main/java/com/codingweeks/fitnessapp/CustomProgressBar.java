@@ -1,0 +1,160 @@
+package com.codingweeks.fitnessapp;
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.util.AttributeSet;
+import android.view.View;
+
+import androidx.annotation.Nullable;
+
+public class CustomProgressBar extends View {
+
+    private Paint segmentPaint;
+    private Paint backgroundPaint;
+    private Paint textPaint;
+    private RectF circleBounds;
+
+    private int progress = 0; // Current progress (0-maxProgress)
+    private int maxProgress = 100; // Maximum progress, can be greater than 100
+    private int segmentCount =250 ; // Initial number of segments
+
+    private float segmentGapAngle = 0f; // Gap angle between segments
+    private float segmentWidth = 40f; // Segment width
+
+    public CustomProgressBar(Context context, @Nullable AttributeSet attrs) {
+        super(context, attrs);
+        init();
+    }
+
+    private void init() {
+        // Paint for the background (inactive segments)
+        backgroundPaint = new Paint();
+        backgroundPaint.setColor(0xFFCCCCCC); // Light gray for inactive segments
+        backgroundPaint.setStyle(Paint.Style.STROKE);
+        backgroundPaint.setStrokeWidth(segmentWidth); // Segment thickness
+        backgroundPaint.setAntiAlias(true);
+
+        // Paint for active segments (progress)
+        segmentPaint = new Paint();
+        segmentPaint.setStyle(Paint.Style.STROKE);
+        segmentPaint.setStrokeWidth(segmentWidth); // Segment thickness
+        segmentPaint.setAntiAlias(true);
+        segmentPaint.setStrokeCap(Paint.Cap.ROUND); // Smooth edges for segments
+
+        // Paint for the text in the center
+        textPaint = new Paint();
+        textPaint.setColor(0xFF000000); // Black text
+        textPaint.setTextSize(60f);
+        textPaint.setAntiAlias(true);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+
+        // Circle bounds for the segments
+        circleBounds = new RectF();
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+
+        int width = getWidth();
+        int height = getHeight();
+        int size = Math.min(width, height); // Ensures a square shape
+        float radius = size / 2f - segmentWidth; // Leaves space for the stroke
+
+        // Calculate circle bounds
+        circleBounds.set(
+                width / 2f - radius,
+                height / 2f - radius,
+                width / 2f + radius,
+                height / 2f + radius
+        );
+
+        // Calculate the angle per segment
+        float totalAngle = 360f;
+        float segmentAngle = (totalAngle - segmentCount * segmentGapAngle) / segmentCount;
+
+        // Determine the number of segments to be filled based on current progress
+        int filledSegments = Math.round(progress * segmentCount / (float) maxProgress);
+
+        // Draw the background (inactive segments)
+        for (int i = 0; i < segmentCount; i++) {
+            float startAngle = -90f + i * (segmentAngle + segmentGapAngle);
+            if (i < filledSegments) {
+                // Active segments with gradient color
+                float progressRatio = (float) i / segmentCount;
+                segmentPaint.setColor(getGradientColor(progressRatio));
+                canvas.drawArc(circleBounds, startAngle, segmentAngle, false, segmentPaint);
+            } else {
+                // Inactive segments
+                canvas.drawArc(circleBounds, startAngle, segmentAngle, false, backgroundPaint);
+            }
+        }
+
+        // Draw the progress percentage in the center
+        String progressText =  progress+ "/" +maxProgress;
+        canvas.drawText(progressText, width / 2f, height / 2f + 20f, textPaint);
+    }
+
+    public void setProgress(int progress) {
+        this.progress = Math.min(progress, maxProgress); // Ensure progress does not exceed maxProgress
+        invalidate(); // Redraw the view
+    }
+
+    public void setMaxProgress(int maxProgress) {
+        this.maxProgress = maxProgress; // Set the max progress dynamically
+        // Dynamically calculate segment count based on maxProgress
+         // For example, 1 segment for every 100 of maxProgress
+        invalidate(); // Redraw the view with the updated max progress and segment count
+    }
+
+    private int getGradientColor(float progressRatio) {
+        // Gradient color from Blue (start) to Green (end)
+        int startColor = 0xFF00BCD4; // Aqua Blue
+        int endColor = 0xFF4CAF50; // Green
+
+        int startRed = (startColor >> 16) & 0xFF;
+        int startGreen = (startColor >> 8) & 0xFF;
+        int startBlue = startColor & 0xFF;
+
+        int endRed = (endColor >> 16) & 0xFF;
+        int endGreen = (endColor >> 8) & 0xFF;
+        int endBlue = endColor & 0xFF;
+
+        // Interpolate the color based on the progress ratio
+        int red = (int) (startRed + progressRatio * (endRed - startRed));
+        int green = (int) (startGreen + progressRatio * (endGreen - startGreen));
+        int blue = (int) (startBlue + progressRatio * (endBlue - startBlue));
+
+        return (0xFF << 24) | (red << 16) | (green << 8) | blue; // Combine to ARGB format
+    }
+
+    public void animateProgress(long duration) {
+        ValueAnimator animator = ValueAnimator.ofInt(0, progress);
+        int progressCopy = progress; // Store the initial progress value
+        animator.setDuration(duration); // Set the animation duration
+
+        animator.addUpdateListener(animation -> {
+            int animatedValue = (int) animation.getAnimatedValue();
+
+            // Only update when a new segment is filled
+            int segmentsFilled = Math.round(animatedValue * segmentCount / (float) maxProgress);
+            setProgress(segmentsFilled * maxProgress / segmentCount); // Update progress as a percentage
+        });
+
+        // Ensure that at the end of the animation, the progress bar shows the exact value of progress/maxProgress
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                // After the animation ends, set the exact final progress value
+                setProgress(progressCopy); // Ensures the progress bar shows the exact value
+            }
+        });
+
+        animator.start();// Start the animation
+    }
+}
