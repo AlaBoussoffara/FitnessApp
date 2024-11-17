@@ -16,15 +16,16 @@ public class CustomProgressBar extends View {
 
     private Paint segmentPaint;
     private Paint backgroundPaint;
+    private Paint overflowPaint; // Paint for overflow segments
     private Paint textPaint;
     private RectF circleBounds;
 
     private int progress = 0; // Current progress (0-maxProgress)
     private int maxProgress = 100; // Maximum progress, can be greater than 100
-    private int segmentCount =250 ; // Initial number of segments
+    private int segmentCount = 250; // Initial number of segments
 
-    private float segmentGapAngle = 0f; // Gap angle between segments
-    private float segmentWidth = 40f; // Segment width
+    private float segmentGapAngle = 1f; // Gap angle between segments
+    private float segmentWidth = 25f; // Segment width
 
     public CustomProgressBar(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -46,10 +47,17 @@ public class CustomProgressBar extends View {
         segmentPaint.setAntiAlias(true);
         segmentPaint.setStrokeCap(Paint.Cap.ROUND); // Smooth edges for segments
 
+        // Paint for overflow segments (excess progress)
+        overflowPaint = new Paint();
+        overflowPaint.setColor(0xFFFF0000); // Red color for overflow
+        overflowPaint.setStyle(Paint.Style.STROKE);
+        overflowPaint.setStrokeWidth(segmentWidth); // Segment thickness
+        overflowPaint.setAntiAlias(true);
+        overflowPaint.setStrokeCap(Paint.Cap.ROUND);
+
         // Paint for the text in the center
         textPaint = new Paint();
         textPaint.setColor(0xFF000000); // Black text
-        textPaint.setTextSize(60f);
         textPaint.setAntiAlias(true);
         textPaint.setTextAlign(Paint.Align.CENTER);
 
@@ -79,7 +87,14 @@ public class CustomProgressBar extends View {
         float segmentAngle = (totalAngle - segmentCount * segmentGapAngle) / segmentCount;
 
         // Determine the number of segments to be filled based on current progress
-        int filledSegments = Math.round(progress * segmentCount / (float) maxProgress);
+        int filledSegments = Math.min(segmentCount, Math.round(progress * segmentCount / (float) maxProgress));
+        int overflowSegments = 0;
+
+        // Calculate overflow if progress exceeds maxProgress
+        if (progress > maxProgress) {
+            int overflowProgress = progress - maxProgress;
+            overflowSegments = Math.round(overflowProgress * segmentCount / (float) maxProgress);
+        }
 
         // Draw the background (inactive segments)
         for (int i = 0; i < segmentCount; i++) {
@@ -95,21 +110,27 @@ public class CustomProgressBar extends View {
             }
         }
 
-        // Draw the progress percentage in the center
-        String progressText =  progress+ "/" +maxProgress;
-        canvas.drawText(progressText, width / 2f, height / 2f + 20f, textPaint);
+        // Draw the overflow segments in red
+        for (int i = 0; i < overflowSegments; i++) {
+            float startAngle = -90f + (filledSegments + i) * (segmentAngle + segmentGapAngle);
+            canvas.drawArc(circleBounds, startAngle, segmentAngle, false, overflowPaint);
+        }
+
+        // Draw the progress text in the center
+        String progressText = progress + "/" + maxProgress;
+        float textSize = size / 8f; // Adjust the divisor to control the text size relative to view size
+        textPaint.setTextSize(textSize);
+        canvas.drawText(progressText, width / 2f, height / 2f + textSize, textPaint);
     }
 
     public void setProgress(int progress) {
-        this.progress = Math.min(progress, maxProgress); // Ensure progress does not exceed maxProgress
+        this.progress = progress; // Update the progress
         invalidate(); // Redraw the view
     }
 
     public void setMaxProgress(int maxProgress) {
         this.maxProgress = maxProgress; // Set the max progress dynamically
-        // Dynamically calculate segment count based on maxProgress
-         // For example, 1 segment for every 100 of maxProgress
-        invalidate(); // Redraw the view with the updated max progress and segment count
+        invalidate(); // Redraw the view with the updated max progress
     }
 
     private int getGradientColor(float progressRatio) {
@@ -140,21 +161,17 @@ public class CustomProgressBar extends View {
 
         animator.addUpdateListener(animation -> {
             int animatedValue = (int) animation.getAnimatedValue();
-
-            // Only update when a new segment is filled
-            int segmentsFilled = Math.round(animatedValue * segmentCount / (float) maxProgress);
-            setProgress(segmentsFilled * maxProgress / segmentCount); // Update progress as a percentage
+            setProgress(animatedValue); // Update progress as animation progresses
         });
 
         // Ensure that at the end of the animation, the progress bar shows the exact value of progress/maxProgress
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
-                // After the animation ends, set the exact final progress value
                 setProgress(progressCopy); // Ensures the progress bar shows the exact value
             }
         });
 
-        animator.start();// Start the animation
+        animator.start(); // Start the animation
     }
 }
