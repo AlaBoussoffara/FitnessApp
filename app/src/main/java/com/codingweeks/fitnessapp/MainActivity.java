@@ -1,24 +1,45 @@
 package com.codingweeks.fitnessapp;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
+        CustomProgressBar customProgressBar1 = findViewById(R.id.customProgressBar1);
+        customProgressBar1.setMaxProgress(2900);
+        customProgressBar1.setProgress(1759);
+        customProgressBar1.animateProgress(2000);
+
+        CustomProgressBar customProgressBar2 = findViewById(R.id.customProgressBar2);
+        customProgressBar2.setMaxProgress(1800); // Set max progress to 2900
+        customProgressBar2.setProgress(1249); // Set initial progress to 100
+        customProgressBar2.animateProgress(2000);
+    }
+    public void moreInfo(View view) {
+        Intent intent = new Intent(this, MoreInfoActivity.class);
+        startActivity(intent);
+    }
+    public void profile(View view) {
+        Intent intent = new Intent(this, ProfileActivity.class);
+        startActivity(intent);
+    }
+    public void nutrition(View view) {
+        Intent intent = new Intent(this, NutritionActivity.class);
+        startActivity(intent);
+    }
+    public void nearMe(View view) {
+        Intent intent = new Intent(this, NearMeActivity.class);
+        startActivity(intent);
+    }
+    public void fitnessNews(View view) {
+        Intent intent = new Intent(this, FitnessNewsActivity.class);
+        startActivity(intent);
     }
 }
