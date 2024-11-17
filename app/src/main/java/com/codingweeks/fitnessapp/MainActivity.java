@@ -14,7 +14,7 @@ public class MainActivity extends AppCompatActivity {
 
         CustomProgressBar customProgressBar1 = findViewById(R.id.customProgressBar1);
         customProgressBar1.setMaxProgress(2900);
-        customProgressBar1.setProgress(1759);
+        customProgressBar1.setProgress(3559);
         customProgressBar1.animateProgress(2000);
 
         CustomProgressBar customProgressBar2 = findViewById(R.id.customProgressBar2);
