@@ -45,7 +45,7 @@ public class NutritionActivity extends AppCompatActivity {
         is =getApplicationContext().getResources().openRawResource(R.raw.food);
         json =convertStreamToString(is);
 
-        bouton=findViewById(R.id.button);
+        bouton=findViewById(R.id.Button);
         bouton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
