@@ -1,16 +1,30 @@
 <resources>
     <string name="app_name">FitnessApp</string>
     <string-array name="genders">
-        <item>Choose your gender</item>
+        <item>Select your gender</item>
         <item>Male</item>
         <item>Female</item>
         <item>Other</item>
     </string-array>
 
     <string-array name="diet_types">
-        <item>Choose your diet</item>
+        <item>Select your diet</item>
         <item>On Cut</item>
         <item>Bulk</item>
         <item>Normal</item>
+    </string-array>
+    <string-array name="Activity_types">
+        <item>Select your daily activity</item>
+        <item>15mins</item>
+        <item>30mins</item>
+        <item>1hr</item>
+        <item>1hr:30mins</item>
+        <item>2hrs</item>
+        <item>2hrs:30mins</item>
+        <item>3hrs</item>
+        <item>+3hrs</item>
+
+
+
     </string-array>
 </resources>
