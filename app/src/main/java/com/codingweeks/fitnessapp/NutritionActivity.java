@@ -116,12 +116,6 @@ public class NutritionActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable editable) {}
         });
-        editTextFood.setOnItemClickListener((parent, view, position, id) -> {
-            String selectedValue = (String) parent.getItemAtPosition(position);
-            Toast.makeText(NutritionActivity.this, "Vous avez sélectionné : " + selectedValue, Toast.LENGTH_SHORT).show();
-        });
-
-
 
         bouton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -130,9 +124,10 @@ public class NutritionActivity extends AppCompatActivity {
                 editTextQuantity = findViewById(R.id.editText_Quantity);
                 input_food = editTextFood.getText().toString();
                 input_quantity = Integer.parseInt(editTextQuantity.getText().toString());
+                readJson();
                 editTextFood.setText("");
                 editTextQuantity.setText("");
-                readJson();
+
             }
         });
     }
@@ -157,14 +152,11 @@ public class NutritionActivity extends AppCompatActivity {
             do{
 
                 jsonfood =jsonfoods.getJSONObject(i).getString("name");
-                System.out.println(jsonfood.equals(input_food));
                 i++;
 
             }while(i<n && jsonfood.equals(input_food)==false);
             i=i-1;
             String msg;
-            System.out.println(n);
-            System.out.println(i);
             if (jsonfood.equals(input_food)==true){
                 int calories=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("energy")*0.24*input_quantity*0.01);
                 int protein_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("protein")*input_quantity*0.01);
