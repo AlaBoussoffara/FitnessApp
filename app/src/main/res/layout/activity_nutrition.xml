@@ -8,8 +8,13 @@
     tools:context=".NutritionActivity">
 
     <LinearLayout
-        android:layout_width="356dp"
-        android:layout_height="282dp"
+        android:id="@+id/linearLayout2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="10dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="16dp"
@@ -29,6 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:text="Food:"
                 android:textSize="16sp" />
 
@@ -36,16 +42,17 @@
                 android:id="@+id/editText_Food"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="6"
                 android:hint="Enter your food"
                 android:inputType="text" />
         </LinearLayout>
 
         <!-- Deuxième ligne : TextView + EditText -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="5dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -53,6 +60,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:text="Quantity:"
                 android:textSize="16sp" />
 
@@ -60,31 +68,35 @@
                 android:id="@+id/editText_Quantity"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="6"
                 android:hint="Enter value here(g)"
                 android:inputType="text" />
         </LinearLayout>
 
-        <!-- Bouton au centre -->
         <Button
             android:id="@+id/Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="50dp"
             android:text="add" />
+
+        <!-- Bouton au centre -->
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/linearLayout"
-        android:layout_width="401dp"
-        android:layout_height="390dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="20dp"
         android:orientation="vertical"
         android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1">
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout2">
 
         <!-- Ligne contenant trois ProgressBars horizontales avec textes -->
         <LinearLayout
@@ -160,14 +172,14 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
             <com.codingweeks.fitnessapp.CustomProgressBar
                 android:id="@+id/customProgressBar"
-                android:layout_width="wrap_content"
-                android:layout_height="150dp" />
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
             <TextView
                 android:layout_width="wrap_content"
