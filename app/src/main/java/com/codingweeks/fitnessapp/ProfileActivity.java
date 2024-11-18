@@ -1,8 +1,6 @@
 package com.codingweeks.fitnessapp;
 
 import android.app.DatePickerDialog;
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.*;
 
@@ -23,6 +21,7 @@ public class ProfileActivity extends AppCompatActivity {
         EditText DateOfBirth = findViewById(R.id.DateOfBirth);
         Spinner spinnerGender = findViewById(R.id.spinnerGender);
         Spinner spinnerDietType = findViewById(R.id.spinnerDietType);
+        Spinner spinnerActivity=findViewById(R.id.spinnerActivity);
         EditText Weight = findViewById(R.id.Weight);
         EditText Height = findViewById(R.id.Height);
         Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
@@ -34,6 +33,10 @@ public class ProfileActivity extends AppCompatActivity {
         ArrayAdapter<CharSequence> dietAdapter = ArrayAdapter.createFromResource(this,
                 R.array.diet_types, android.R.layout.simple_spinner_item);
         spinnerDietType.setAdapter(dietAdapter);
+
+        ArrayAdapter<CharSequence> activityAdapter = ArrayAdapter.createFromResource(this,
+                R.array.Activity_types, android.R.layout.simple_spinner_item);
+        spinnerActivity.setAdapter(activityAdapter);
 
         // Date Picker for Date of Birth
         DateOfBirth.setOnClickListener(v -> {
@@ -69,37 +72,42 @@ public class ProfileActivity extends AppCompatActivity {
                     String dietType = spinnerDietType.getSelectedItem().toString();
                     String weight = Weight.getText().toString().trim();
                     String height = Height.getText().toString().trim();
+                    String activity=spinnerActivity.getSelectedItem().toString();
 
-                    // Validate Spinner Selections
-                    if (gender.equals("Choose your gender")) {
+
+                    if (fullName.equals("")) {
+                        Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+
+                    }
+                    if (weight.equals("")) {
+                        Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
+
+                    }
+                    if (height.equals("")) {
+                        Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
+
+                    }
+
+                    if (gender.equals("Select your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
+
                     }
 
-                    else if (dietType.equals("Choose your diet")) {
+                    if (dietType.equals("Select your diet")) {
                         Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
-                    }
 
-                    // Display a summary or save data
-                    else{
-                        Toast.makeText(this, "Saved Profile \nName: " + fullName , Toast.LENGTH_LONG).show();
-                        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
-                        SharedPreferences.Editor editor = sharedPreferences.edit();
-                        editor.putString("fullName", fullName);
-                        editor.putString("gender", gender);
-                        editor.putString("dietType", dietType);
-                        editor.putString("weight", weight);
-                        editor.putString("height", height);
-                        editor.putInt("age", calculatedAge);
-                        editor.apply();
-                        if (sharedPreferences.getBoolean("isFirstRun",true)){
-                            Intent intent = new Intent(this, MainActivity.class);
-                            startActivity(intent);
-                            editor.putBoolean("isFirstRun", false);
-                            editor.apply();
-                        }
+                    }
+                    if (activity.equals("Select your daily activity")) {
+                        Toast.makeText(this, "Please select a valid daily activity", Toast.LENGTH_SHORT).show();
 
                     }
 
+
+                    Toast.makeText(
+                            this,
+                            "Saved Profile \nName: " + fullName ,
+                            Toast.LENGTH_LONG
+                    ).show();
                 });
     }
 }
