@@ -24,7 +24,7 @@ public class StartingActivity extends AppCompatActivity {
                 Intent intent = new Intent(this, MainActivity.class);
                 startActivity(intent);
             }
-        }, 3000);
+        }, 4000);
 
 
     }

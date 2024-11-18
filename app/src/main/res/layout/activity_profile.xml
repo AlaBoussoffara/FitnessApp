@@ -160,14 +160,15 @@
             android:text="Email"
             android:textSize="16sp"
             android:textStyle="bold" />
+
         <EditText
-            android:id="@+id/email"
+            android:id="@+id/emailField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter your email"
             android:padding="12dp"
-            android:layout_marginBottom="8dp" />
-
+            android:layout_marginBottom="8dp"
+            android:inputType="textEmailAddress" />
         <CheckBox
             android:id="@+id/checkBox"
             android:layout_width="match_parent"
