@@ -26,6 +26,9 @@ public class CustomProgressBar extends View {
 
     private float segmentGapAngle = 1f; // Gap angle between segments
     private float segmentWidth = 25f; // Segment width
+    private int gradientType = 0;
+    private int overflowColor = 0xFFFF0000;
+
 
     public CustomProgressBar(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -127,16 +130,70 @@ public class CustomProgressBar extends View {
         this.progress = progress; // Update the progress
         invalidate(); // Redraw the view
     }
+    public int getProgress() {
+        return progress;
+    }
 
     public void setMaxProgress(int maxProgress) {
         this.maxProgress = maxProgress; // Set the max progress dynamically
         invalidate(); // Redraw the view with the updated max progress
     }
 
+    public void setGradientType(int gradientType) {
+        this.gradientType = gradientType; // Set the gradient type (0, 1, or 2)
+        invalidate(); // Redraw the view
+    }
+    public void setOverflowColor(int option) {
+        switch (option) {
+            case 1:
+                overflowColor = 0xFFFFA500; // Orange
+                break;
+            case 2:
+                overflowColor = 0xFFFFFF00; // Yellow
+                break;
+            case 3:
+                overflowColor = 0xFF00FF00; // Green
+                break;
+            case 4:
+                overflowColor = 0xFF0000FF; // Blue
+                break;
+            default:
+                overflowColor = 0xFFFF0000; // Default to Red
+                break;
+        }
+        overflowPaint.setColor(overflowColor);
+        invalidate(); // Redraw the view with the new color
+    }
+
     private int getGradientColor(float progressRatio) {
-        // Gradient color from Blue (start) to Green (end)
-        int startColor = 0xFF00BCD4; // Aqua Blue
-        int endColor = 0xFF4CAF50; // Green
+        int startColor, endColor;
+
+        switch (gradientType) {
+            case 0:
+                // Gradient from Red to Red
+                startColor = 0xFFFF0000;
+                endColor = 0xFFFF0000;
+                break;
+            case 1:
+                // Gradient Orange to Orange
+                startColor = 0xFFFFA500;
+                endColor = 0xFFFFA500;
+                break;
+            case 2:
+                // Gradient Yellow to Yellow
+                startColor = 0xFFFFFF00;
+                endColor = 0xFFFFFF00;
+                break;
+            case 3:
+                // Gradient Green to Green
+                startColor = 0xFF00FF00;
+                endColor = 0xFF00FF00;
+            default:
+                // Default gradient from Blue to Green
+                startColor = 0xFF00BCD4; // Aqua Blue
+                endColor = 0xFF4CAF50; // Green
+                break;
+        }
 
         int startRed = (startColor >> 16) & 0xFF;
         int startGreen = (startColor >> 8) & 0xFF;
@@ -154,9 +211,8 @@ public class CustomProgressBar extends View {
         return (0xFF << 24) | (red << 16) | (green << 8) | blue; // Combine to ARGB format
     }
 
-    public void animateProgress(long duration) {
-        ValueAnimator animator = ValueAnimator.ofInt(0, progress);
-        int progressCopy = progress; // Store the initial progress value
+    public void animateProgress( int startProgress, int endProgress,long duration) {
+        ValueAnimator animator = ValueAnimator.ofInt(startProgress, endProgress);
         animator.setDuration(duration); // Set the animation duration
 
         animator.addUpdateListener(animation -> {
@@ -168,7 +224,7 @@ public class CustomProgressBar extends View {
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
-                setProgress(progressCopy); // Ensures the progress bar shows the exact value
+                setProgress(endProgress); // Ensures the progress bar shows the exact value
             }
         });
 
