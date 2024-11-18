@@ -31,20 +31,26 @@ public class NutritionActivity extends AppCompatActivity {
     EditText editTextQuantity;
     Button bouton;
     String json;
-    int calories_intake=0;
+    int caloriesIntake=0;
     CustomProgressBar customProgressBar;
     InputStream is;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nutrition);
+
+        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 3000);
+
         customProgressBar = findViewById(R.id.customProgressBar);
-        customProgressBar.setMaxProgress(2900);
-        customProgressBar.setProgress(calories_intake);
+        customProgressBar.setMaxProgress(caloriesIntakeMax);
+        customProgressBar.setProgress(caloriesIntake);
         customProgressBar.animateProgress(2000);
+
         is =getApplicationContext().getResources().openRawResource(R.raw.food);
         json =convertStreamToString(is);
-
         bouton=findViewById(R.id.button);
         bouton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -86,15 +92,19 @@ public class NutritionActivity extends AppCompatActivity {
                 System.out.println(jsonfood.equals(input_food));
                 i++;
 
-            }while(i<n && jsonfood.equals(input_food)==false);
+            }while(i<n && !jsonfood.equals(input_food));
             i=i-1;
             String msg;
             System.out.println(n);
             System.out.println(i);
-            if (jsonfood.equals(input_food)==true){
+            if (jsonfood.equals(input_food)){
                 int calories=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("energy")*0.24*input_quantity*0.01);
-                calories_intake=calories+calories_intake;
-                customProgressBar.setProgress(calories_intake);
+                caloriesIntake=calories+caloriesIntake;
+                SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                editor.putInt("CaloriesIntake", caloriesIntake);
+                editor.apply();
+                customProgressBar.setProgress(caloriesIntake);
                 customProgressBar.animateProgress(2000);
                 msg="you have added "+calories+" Kcal to your calories intake";}
             else{
