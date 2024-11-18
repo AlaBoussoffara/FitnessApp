@@ -1,14 +1,14 @@
 <resources>
     <string name="app_name">FitnessApp</string>
     <string-array name="genders">
-        <item>Choose your gender</item>
+        <item>Select your gender</item>
         <item>Male</item>
         <item>Female</item>
         <item>Other</item>
     </string-array>
 
     <string-array name="diet_types">
-        <item>Choose your diet</item>
+        <item>Select your diet</item>
         <item>On Cut</item>
         <item>Bulk</item>
         <item>Normal</item>
