@@ -8,8 +8,8 @@
     tools:context=".NutritionActivity">
 
     <LinearLayout
-        android:layout_width="356dp"
-        android:layout_height="282dp"
+        android:layout_width="350dp"
+        android:layout_height="226dp"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="16dp"
@@ -33,7 +33,7 @@
                 android:textSize="16sp" />
 
             <EditText
-                android:id="@+id/editText1"
+                android:id="@+id/editText_Food"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -45,7 +45,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="30dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -57,7 +57,7 @@
                 android:textSize="16sp" />
 
             <EditText
-                android:id="@+id/editText2"
+                android:id="@+id/editText_Quantity"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -67,11 +67,11 @@
 
         <!-- Bouton au centre -->
         <Button
-            android:id="@+id/submitButton"
+            android:id="@+id/Button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="add" />
+            android:layout_marginTop="20dp"
+            android:text="Add" />
     </LinearLayout>
 
     <LinearLayout
