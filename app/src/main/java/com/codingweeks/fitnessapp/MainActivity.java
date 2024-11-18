@@ -17,6 +17,11 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         showStats();
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        showStats();
+    }
     public void showStats(){
         SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
@@ -27,14 +32,14 @@ public class MainActivity extends AppCompatActivity {
         int bmi = sharedPreferences.getInt("BMI", 0);
 
         CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
+        caloriesIntakeProgressBar.setGradientType(0);
         caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
-        caloriesIntakeProgressBar.setProgress(caloriesIntake);
-        caloriesIntakeProgressBar.animateProgress(2000);
+        caloriesIntakeProgressBar.animateProgress(0,caloriesIntake,2000);
 
         CustomProgressBar caloriesBurnedProgressBar = findViewById(R.id.caloriesBurnedProgressBar);
+        caloriesBurnedProgressBar.setGradientType(3);
         caloriesBurnedProgressBar.setMaxProgress(caloriesBurnedMax);
-        caloriesBurnedProgressBar.setProgress(caloriesBurned);
-        caloriesBurnedProgressBar.animateProgress(2000);
+        caloriesBurnedProgressBar.animateProgress(0,caloriesBurned,2000);
 
         TextView textViewStepsValue = findViewById(R.id.textViewStepsValue);
         textViewStepsValue.setText(String.valueOf(steps));

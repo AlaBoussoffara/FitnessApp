@@ -1,11 +1,9 @@
 package com.codingweeks.fitnessapp;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -13,15 +11,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
 
 import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -32,17 +26,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NutritionActivity extends AppCompatActivity {
-    int input_quantity;
-    String input_food;
+    int inputQuantity;
+    String inputFood;
     AutoCompleteTextView editTextFood;
     ArrayAdapter<String> adapter;
     EditText editTextQuantity;
-    Button bouton;
+    Button button;
     String json;
-    int calories_intake=0;
-    int protein=0;
-    int carbs=0;
-    int fat=0;
+    int caloriesIntake =0;
+    int proteinIntake =0;
+    int carbsIntake =0;
+    int fatIntake =0;
     int n;
     JSONArray jsonfoods;
     CustomProgressBar customProgressBar;
@@ -55,24 +49,45 @@ public class NutritionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nutrition);
+
+        SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
+        proteinIntake = sharedPreferences.getInt("ProteinIntake", 0);
+        fatIntake = sharedPreferences.getInt("FatIntake", 0);
+        carbsIntake = sharedPreferences.getInt("CarbsIntake", 0);
+
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 3000);
+        int fatIntakeMax= sharedPreferences.getInt("FatIntakeMax", 100);
+        int proteinIntakeMax= sharedPreferences.getInt("ProteinIntakeMax", 100);
+        int carbsIntakeMax= sharedPreferences.getInt("CarbsIntakeMax", 500);
+
         customProgressBar = findViewById(R.id.customProgressBar);
         customProgressBar_protein = findViewById(R.id.customProgressBar_Protein);
         customProgressBar_fat = findViewById(R.id.customProgressBar_Fat);
         customProgressBar_carbs = findViewById(R.id.customProgressBar_Carbs);
-        customProgressBar.setMaxProgress(2900);
-        update_progress_bar(customProgressBar,calories_intake);
-        customProgressBar_protein.setMaxProgress(100);
-        update_progress_bar(customProgressBar_protein,protein);
 
-        customProgressBar_carbs.setMaxProgress(500);
-        update_progress_bar(customProgressBar_carbs,carbs);
+        customProgressBar.setMaxProgress(caloriesIntakeMax);
+        customProgressBar.animateProgress(0, caloriesIntake,2000);
 
-        customProgressBar_fat.setMaxProgress(100);
-        update_progress_bar(customProgressBar_fat,fat);
+        customProgressBar_protein.setGradientType(1);
+        customProgressBar_protein.setOverflowColor(1);
+        customProgressBar_protein.setMaxProgress(proteinIntakeMax);
+        customProgressBar_protein.animateProgress(0, proteinIntake,2000);
+
+        customProgressBar_carbs.setGradientType(3);
+        customProgressBar_carbs.setOverflowColor(3);
+        customProgressBar_carbs.setMaxProgress(carbsIntakeMax);
+        customProgressBar_carbs.animateProgress(0, carbsIntake,2000);
+
+        customProgressBar_fat.setGradientType(2);
+        customProgressBar_fat.setOverflowColor(2);
+        customProgressBar_fat.setMaxProgress(fatIntakeMax);
+        customProgressBar_fat.animateProgress(0, fatIntake,2000);
+
         is =getApplicationContext().getResources().openRawResource(R.raw.food);
         json =convertStreamToString(is);
 
-        bouton=findViewById(R.id.Button);
+        button =findViewById(R.id.Button);
         try {
             jsonfoods = new JSONArray(json);
 
@@ -116,18 +131,23 @@ public class NutritionActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable editable) {}
         });
+        editTextFood.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedValue = (String) parent.getItemAtPosition(position);
+            Toast.makeText(NutritionActivity.this, "Vous avez sélectionné : " + selectedValue, Toast.LENGTH_SHORT).show();
+        });
 
-        bouton.setOnClickListener(new View.OnClickListener() {
+
+
+        button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 //editTextFood = findViewById(R.id.editText_Food);
                 editTextQuantity = findViewById(R.id.editText_Quantity);
-                input_food = editTextFood.getText().toString();
-                input_quantity = Integer.parseInt(editTextQuantity.getText().toString());
-                readJson();
+                inputFood = editTextFood.getText().toString();
+                inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
                 editTextFood.setText("");
                 editTextQuantity.setText("");
-
+                readJson();
             }
         });
     }
@@ -152,24 +172,34 @@ public class NutritionActivity extends AppCompatActivity {
             do{
 
                 jsonfood =jsonfoods.getJSONObject(i).getString("name");
+                System.out.println(jsonfood.equals(inputFood));
                 i++;
 
-            }while(i<n && jsonfood.equals(input_food)==false);
+            }while(i<n && jsonfood.equals(inputFood)==false);
             i=i-1;
             String msg;
-            if (jsonfood.equals(input_food)==true){
-                int calories=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("energy")*0.24*input_quantity*0.01);
-                int protein_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("protein")*input_quantity*0.01);
-                int carbs_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("carbohydrate")*input_quantity*0.01);
-                int fat_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("fat")*input_quantity*0.01);
-                calories_intake=calories+calories_intake;
-                protein=protein+protein_food;
-                carbs=carbs+carbs_food;
-                fat=fat+fat_food;
-                update_progress_bar(customProgressBar,calories_intake);
-                update_progress_bar(customProgressBar_protein,protein);
-                update_progress_bar(customProgressBar_carbs,carbs);
-                update_progress_bar(customProgressBar_fat,fat);
+            System.out.println(n);
+            System.out.println(i);
+            if (jsonfood.equals(inputFood)==true){
+                int calories=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("energy")*0.24* inputQuantity *0.01);
+                int protein_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("protein")* inputQuantity *0.01);
+                int carbs_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("carbohydrate")* inputQuantity *0.01);
+                int fat_food=(int)(jsonfoods.getJSONObject(i).getJSONObject("nutrition-per-100g").getInt("fat")* inputQuantity *0.01);
+                caloriesIntake =calories+ caloriesIntake;
+                proteinIntake = proteinIntake +protein_food;
+                carbsIntake = carbsIntake +carbs_food;
+                fatIntake = fatIntake +fat_food;
+                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake,2000);
+                customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake,2000);
+                customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake,2000);
+                customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake,2000);
+                SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                editor.putInt("CaloriesIntake", caloriesIntake);
+                editor.putInt("ProteinIntake", proteinIntake);
+                editor.putInt("CarbsIntake", carbsIntake);
+                editor.putInt("FatIntake", fatIntake);
+                editor.apply();
                 msg="you have added "+calories+" Kcal to your calories intake";}
             else{
                 msg="we can't find this item";
@@ -179,9 +209,5 @@ public class NutritionActivity extends AppCompatActivity {
         } catch (Exception e) {
             e.printStackTrace();
         }
-    }
-    public void update_progress_bar(CustomProgressBar id,int constante){
-        id.setProgress(constante);
-        id.animateProgress(2000);
     }
 }
