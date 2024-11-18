@@ -1,6 +1,8 @@
 package com.codingweeks.fitnessapp;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.*;
 
@@ -79,35 +81,49 @@ public class ProfileActivity extends AppCompatActivity {
                         Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
 
                     }
-                    if (weight.equals("")) {
+                    else if (weight.equals("")) {
                         Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
 
                     }
-                    if (height.equals("")) {
+                    else if (height.equals("")) {
                         Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
 
                     }
 
-                    if (gender.equals("Select your gender")) {
+                    else if (gender.equals("Select your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
 
                     }
 
-                    if (dietType.equals("Select your diet")) {
+                    else if (dietType.equals("Select your diet")) {
                         Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
 
                     }
-                    if (activity.equals("Select your daily activity")) {
+                    else if (activity.equals("Select your daily activity")) {
                         Toast.makeText(this, "Please select a valid daily activity", Toast.LENGTH_SHORT).show();
 
                     }
+                    else{
 
+                    Toast.makeText(this, "Saved Profile \nName: " + fullName ,Toast.LENGTH_LONG).show();
+                    SharedPreferences sharedPreferences=getSharedPreferences("MyPrefs",MODE_PRIVATE);
+                    SharedPreferences.Editor editor=sharedPreferences.edit();
+                    boolean isFirstRun=sharedPreferences.getBoolean("isFirstRun",true);
+                    editor.putString("name",fullName);
+                    editor.putString("gender",gender);
+                    editor.putString("dietType",dietType);
+                    editor.putString("weight",weight);
+                    editor.putString("height",height);
+                    editor.putString("activity",activity);
+                    editor.apply();
+                    Intent intent=new Intent(ProfileActivity.this,MainActivity.class);
+                    startActivity(intent);
+                    if(isFirstRun){
+                        editor.putBoolean("isFirstRun",false);
+                        editor.apply();
+                    }
 
-                    Toast.makeText(
-                            this,
-                            "Saved Profile \nName: " + fullName ,
-                            Toast.LENGTH_LONG
-                    ).show();
+                    }
                 });
     }
 }
