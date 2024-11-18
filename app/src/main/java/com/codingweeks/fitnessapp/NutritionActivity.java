@@ -131,12 +131,6 @@ public class NutritionActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable editable) {}
         });
-        editTextFood.setOnItemClickListener((parent, view, position, id) -> {
-            String selectedValue = (String) parent.getItemAtPosition(position);
-            Toast.makeText(NutritionActivity.this, "Vous avez sélectionné : " + selectedValue, Toast.LENGTH_SHORT).show();
-        });
-
-
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -145,9 +139,10 @@ public class NutritionActivity extends AppCompatActivity {
                 editTextQuantity = findViewById(R.id.editText_Quantity);
                 inputFood = editTextFood.getText().toString();
                 inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
+                readJson();
                 editTextFood.setText("");
                 editTextQuantity.setText("");
-                readJson();
+
             }
         });
     }
@@ -172,7 +167,6 @@ public class NutritionActivity extends AppCompatActivity {
             do{
 
                 jsonfood =jsonfoods.getJSONObject(i).getString("name");
-                System.out.println(jsonfood.equals(inputFood));
                 i++;
 
             }while(i<n && jsonfood.equals(inputFood)==false);
