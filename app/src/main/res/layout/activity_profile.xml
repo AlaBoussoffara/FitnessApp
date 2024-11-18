@@ -11,7 +11,14 @@
         android:orientation="vertical"
         android:gravity="center_horizontal">
 
-        <!-- Full Name -->
+        <TextView
+            android:layout_width="306dp"
+            android:layout_height="43dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginBottom="20dp"
+            android:text=" Set your fitness profile !"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
@@ -21,16 +28,16 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- Date of Birth -->
         <EditText
             android:id="@+id/FullName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:hint="Enter your full name"
             android:inputType="textPersonName"
-            android:padding="16dp"
-            android:layout_marginBottom="8dp" />
+            android:padding="16dp" />
 
-        <!-- Date of Birth -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -131,9 +138,46 @@
             android:id="@+id/spinnerDietType"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="12dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Activity"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-        <!-- Save Button -->
+        <Spinner
+            android:id="@+id/spinnerActivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="0dp"
+            android:text="Email"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/emailField"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter your email"
+            android:padding="12dp"
+            android:layout_marginBottom="8dp"
+            android:inputType="textEmailAddress" />
+        <CheckBox
+            android:id="@+id/checkBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="By entering my email in the application, I agree to receive sports news and personalized recommendations directly to my Mailbox."
+            android:textSize="11sp"
+            android:layout_marginBottom="4dp"
+        android:textStyle="italic" />
+
         <Button
             android:id="@+id/btnSaveProfile"
             android:layout_width="match_parent"

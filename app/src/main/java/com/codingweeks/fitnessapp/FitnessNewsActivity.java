@@ -6,6 +6,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class FitnessNewsActivity extends AppCompatActivity {
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -1,7 +1,10 @@
 package com.codingweeks.fitnessapp;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,6 +24,7 @@ public class ProfileActivity extends AppCompatActivity {
         EditText DateOfBirth = findViewById(R.id.DateOfBirth);
         Spinner spinnerGender = findViewById(R.id.spinnerGender);
         Spinner spinnerDietType = findViewById(R.id.spinnerDietType);
+        Spinner spinnerActivity=findViewById(R.id.spinnerActivity);
         EditText Weight = findViewById(R.id.Weight);
         EditText Height = findViewById(R.id.Height);
         Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
@@ -32,6 +36,10 @@ public class ProfileActivity extends AppCompatActivity {
         ArrayAdapter<CharSequence> dietAdapter = ArrayAdapter.createFromResource(this,
                 R.array.diet_types, android.R.layout.simple_spinner_item);
         spinnerDietType.setAdapter(dietAdapter);
+
+        ArrayAdapter<CharSequence> activityAdapter = ArrayAdapter.createFromResource(this,
+                R.array.Activity_types, android.R.layout.simple_spinner_item);
+        spinnerActivity.setAdapter(activityAdapter);
 
         // Date Picker for Date of Birth
         DateOfBirth.setOnClickListener(v -> {
@@ -45,7 +53,6 @@ public class ProfileActivity extends AppCompatActivity {
                 String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                 DateOfBirth.setText(selectedDate);
 
-                // Calculate Age
                 Calendar today = Calendar.getInstance();
                 calculatedAge = today.get(Calendar.YEAR) - selectedYear;
 
@@ -67,24 +74,63 @@ public class ProfileActivity extends AppCompatActivity {
                     String dietType = spinnerDietType.getSelectedItem().toString();
                     String weight = Weight.getText().toString().trim();
                     String height = Height.getText().toString().trim();
+                    String activity=spinnerActivity.getSelectedItem().toString();
+                    EditText emailField = findViewById(R.id.emailField);
+                    String email = emailField.getText().toString();
 
-                    // Validate Spinner Selections
-                    if (gender.equals("Choose your gender")) {
+
+
+                    if (fullName.equals("")) {
+                        Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+
+                    }
+                     else if (calculatedAge <= 12 && calculatedAge>=0) {
+                        Toast.makeText(this, "Sorry..You must be +12 Years old", Toast.LENGTH_SHORT).show();
+
+                    } else if (calculatedAge <0) {
+                        Toast.makeText(this, "Please enter a valid Date of birth", Toast.LENGTH_SHORT).show();
+
+
+                    }
+                    else if (gender.equals("Select your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
 
                     }
+                    else if (weight.equals("")) {
+                        Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
 
-                    if (dietType.equals("Choose your diet")) {
+                    } else if (height.equals("")) {
+                        Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
+
+                    } else if (dietType.equals("Select your diet")) {
                         Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
 
-                    }
+                    } else if (activity.equals("Select your daily activity")) {
+                        Toast.makeText(this, "Please select a valid daily activity", Toast.LENGTH_SHORT).show();}
+                    else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()){
+                            Toast.makeText(this, "Invalid email", Toast.LENGTH_SHORT).show();
+                        }
+                     else {
 
-                    // Display a summary or save data
-                    Toast.makeText(
-                            this,
-                            "Saved Profile \nName: " + fullName ,
-                            Toast.LENGTH_LONG
-                    ).show();
+                        Toast.makeText(this, "Saved Profile \nName: " + fullName, Toast.LENGTH_LONG).show();
+                        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                        SharedPreferences.Editor editor = sharedPreferences.edit();
+                        boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
+                        editor.putString("name", fullName);
+                        editor.putString("gender", gender);
+                        editor.putString("dietType", dietType);
+                        editor.putString("weight", weight);
+                        editor.putString("height", height);
+                        editor.putString("activity", activity);
+                        editor.apply();
+                        Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+                        startActivity(intent);
+                        if (isFirstRun) {
+                            editor.putBoolean("isFirstRun", false);
+                            editor.apply();
+                        }
+
+                    }
                 });
     }
 }
