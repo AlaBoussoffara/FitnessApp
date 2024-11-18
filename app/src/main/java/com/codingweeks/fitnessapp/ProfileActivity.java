@@ -81,6 +81,10 @@ public class ProfileActivity extends AppCompatActivity {
                         Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
 
                     }
+                    else if (gender.equals("Select your gender")) {
+                        Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
+
+                    }
                     else if (weight.equals("")) {
                         Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
 
@@ -90,10 +94,7 @@ public class ProfileActivity extends AppCompatActivity {
 
                     }
 
-                    else if (gender.equals("Select your gender")) {
-                        Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
 
-                    }
 
                     else if (dietType.equals("Select your diet")) {
                         Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
