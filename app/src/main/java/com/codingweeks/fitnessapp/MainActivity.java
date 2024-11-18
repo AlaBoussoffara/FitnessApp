@@ -1,5 +1,6 @@
 package com.codingweeks.fitnessapp;
 
+import android.app.SearchManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -58,6 +59,7 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
     public void fitnessNews(View view) {
+
         Intent intent = new Intent(this, FitnessNewsActivity.class);
         startActivity(intent);
     }
