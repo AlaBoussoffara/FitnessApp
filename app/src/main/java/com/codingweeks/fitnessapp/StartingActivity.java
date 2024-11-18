@@ -10,7 +10,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Locale;
 
 public class StartingActivity extends AppCompatActivity {
@@ -46,6 +45,9 @@ public class StartingActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putInt("CaloriesIntake",0 );
         editor.putInt("CaloriesBurned",0 );
+        editor.putInt("ProteinIntake", 0);
+        editor.putInt("CarbsIntake", 0);
+        editor.putInt("FatIntake", 0);
         editor.putInt("Steps",0 );
         editor.apply();
     }

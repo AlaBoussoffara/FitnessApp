@@ -74,8 +74,8 @@ public class NutritionActivity extends AppCompatActivity {
         customProgressBar_protein.setMaxProgress(proteinIntakeMax);
         customProgressBar_protein.animateProgress(0, proteinIntake,2000);
 
-        customProgressBar_carbs.setGradientType(3);
-        customProgressBar_carbs.setOverflowColor(3);
+        customProgressBar_carbs.setGradientType(0);
+        customProgressBar_carbs.setOverflowColor(0);
         customProgressBar_carbs.setMaxProgress(carbsIntakeMax);
         customProgressBar_carbs.animateProgress(0, carbsIntake,2000);
 
@@ -131,12 +131,6 @@ public class NutritionActivity extends AppCompatActivity {
             @Override
             public void afterTextChanged(Editable editable) {}
         });
-        editTextFood.setOnItemClickListener((parent, view, position, id) -> {
-            String selectedValue = (String) parent.getItemAtPosition(position);
-            Toast.makeText(NutritionActivity.this, "Vous avez sélectionné : " + selectedValue, Toast.LENGTH_SHORT).show();
-        });
-
-
 
         button.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -145,9 +139,10 @@ public class NutritionActivity extends AppCompatActivity {
                 editTextQuantity = findViewById(R.id.editText_Quantity);
                 inputFood = editTextFood.getText().toString();
                 inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
+                readJson();
                 editTextFood.setText("");
                 editTextQuantity.setText("");
-                readJson();
+
             }
         });
     }
@@ -172,7 +167,6 @@ public class NutritionActivity extends AppCompatActivity {
             do{
 
                 jsonfood =jsonfoods.getJSONObject(i).getString("name");
-                System.out.println(jsonfood.equals(inputFood));
                 i++;
 
             }while(i<n && jsonfood.equals(inputFood)==false);
