@@ -74,6 +74,20 @@ public class ProfileActivity extends AppCompatActivity {
                     String height = Height.getText().toString().trim();
                     String activity=spinnerActivity.getSelectedItem().toString();
 
+
+                    if (fullName.equals("")) {
+                        Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+
+                    }
+                    if (weight.equals("")) {
+                        Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
+
+                    }
+                    if (height.equals("")) {
+                        Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
+
+                    }
+
                     if (gender.equals("Select your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
 
