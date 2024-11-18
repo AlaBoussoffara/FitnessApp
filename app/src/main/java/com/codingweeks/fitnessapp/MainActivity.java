@@ -17,6 +17,11 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         showStats();
     }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        showStats();
+    }
     public void showStats(){
         SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
