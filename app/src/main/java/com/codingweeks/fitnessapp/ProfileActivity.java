@@ -1,6 +1,8 @@
 package com.codingweeks.fitnessapp;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.*;
 
@@ -71,20 +73,33 @@ public class ProfileActivity extends AppCompatActivity {
                     // Validate Spinner Selections
                     if (gender.equals("Choose your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
-
                     }
 
-                    if (dietType.equals("Choose your diet")) {
+                    else if (dietType.equals("Choose your diet")) {
                         Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
-
                     }
 
                     // Display a summary or save data
-                    Toast.makeText(
-                            this,
-                            "Saved Profile \nName: " + fullName ,
-                            Toast.LENGTH_LONG
-                    ).show();
+                    else{
+                        Toast.makeText(this, "Saved Profile \nName: " + fullName , Toast.LENGTH_LONG).show();
+                        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                        SharedPreferences.Editor editor = sharedPreferences.edit();
+                        editor.putString("fullName", fullName);
+                        editor.putString("gender", gender);
+                        editor.putString("dietType", dietType);
+                        editor.putString("weight", weight);
+                        editor.putString("height", height);
+                        editor.putInt("age", calculatedAge);
+                        editor.apply();
+                        if (sharedPreferences.getBoolean("isFirstRun",true)){
+                            Intent intent = new Intent(this, MainActivity.class);
+                            startActivity(intent);
+                            editor.putBoolean("isFirstRun", false);
+                            editor.apply();
+                        }
+
+                    }
+
                 });
     }
 }
