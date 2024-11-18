@@ -27,7 +27,10 @@ public class ProfileActivity extends AppCompatActivity {
         Spinner spinnerActivity=findViewById(R.id.spinnerActivity);
         EditText Weight = findViewById(R.id.Weight);
         EditText Height = findViewById(R.id.Height);
+        TextView Age = findViewById(R.id.Age);
         Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
+        EditText EmailField = findViewById(R.id.emailField);
+
 
         ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(this,
                 R.array.genders, android.R.layout.simple_spinner_item);
@@ -40,6 +43,9 @@ public class ProfileActivity extends AppCompatActivity {
         ArrayAdapter<CharSequence> activityAdapter = ArrayAdapter.createFromResource(this,
                 R.array.Activity_types, android.R.layout.simple_spinner_item);
         spinnerActivity.setAdapter(activityAdapter);
+
+
+
 
         // Date Picker for Date of Birth
         DateOfBirth.setOnClickListener(v -> {
@@ -66,6 +72,7 @@ public class ProfileActivity extends AppCompatActivity {
             );
             datePickerDialog.show();
         });
+
 
         btnSaveProfile.setOnClickListener(
                 v -> {
@@ -122,6 +129,9 @@ public class ProfileActivity extends AppCompatActivity {
                         editor.putString("weight", weight);
                         editor.putString("height", height);
                         editor.putString("activity", activity);
+                        editor.putString("email", email);
+                        editor.putInt("age", calculatedAge);
+                        editor.putString("date", DateOfBirth.getText().toString());
                         editor.apply();
                         Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
                         startActivity(intent);
@@ -130,7 +140,38 @@ public class ProfileActivity extends AppCompatActivity {
                             editor.apply();
                         }
 
+
+
+
+
+
+
+
                     }
                 });
+
+        SharedPreferences sharedPreferences1 = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor1 = sharedPreferences1.edit();
+        String name1 = sharedPreferences1.getString("name", "");
+        String gender1 = sharedPreferences1.getString("gender", "");
+        String dietType1 = sharedPreferences1.getString("dietType", "");
+        String weight1 = sharedPreferences1.getString("weight", "");
+        String height1 = sharedPreferences1.getString("height", "");
+        String activity1=sharedPreferences1.getString("activity", "");
+        String email1 = sharedPreferences1.getString("email", "");
+        String date1 = sharedPreferences1.getString("date", "");
+        int age1 = sharedPreferences1.getInt("age", 0);
+
+        FullName.setText(name1);
+        spinnerGender.setSelection(genderAdapter.getPosition(gender1));
+        spinnerDietType.setSelection(dietAdapter.getPosition(dietType1));
+        Weight.setText(weight1);
+        Height.setText(height1);
+        Age.setText(String.valueOf(age1));
+        spinnerActivity.setSelection(activityAdapter.getPosition(activity1));
+        EmailField.setText(email1);
+        DateOfBirth.setText(date1);
+
+
     }
 }

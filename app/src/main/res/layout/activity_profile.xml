@@ -28,7 +28,6 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
-        <!-- Date of Birth -->
         <EditText
             android:id="@+id/FullName"
             android:layout_width="match_parent"
@@ -56,7 +55,6 @@
             android:padding="12dp"
             android:layout_marginBottom="8dp" />
 
-        <!-- Gender -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -71,8 +69,8 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp" />
 
-        <!-- Age -->
         <TextView
+            android:id="@+id/age"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"

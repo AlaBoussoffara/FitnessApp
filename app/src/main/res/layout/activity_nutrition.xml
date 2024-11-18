@@ -37,14 +37,14 @@
                 android:layout_weight="1"
                 android:text="Food:"
                 android:textSize="16sp" />
-
-            <EditText
+            <AutoCompleteTextView
                 android:id="@+id/editText_Food"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="6"
                 android:hint="Enter your food"
-                android:inputType="text" />
+                android:inputType="text"
+                android:completionThreshold="1"/>
         </LinearLayout>
 
         <!-- Deuxième ligne : TextView + EditText -->
