@@ -151,7 +151,7 @@ public class CustomProgressBar extends View {
             case 2:
                 overflowColor = 0xFFFFFF00; // Yellow
                 break;
-            case 3:
+            case 0:
                 overflowColor = 0xFF00FF00; // Green
                 break;
             case 4:
