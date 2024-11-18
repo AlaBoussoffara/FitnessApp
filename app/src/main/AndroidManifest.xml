@@ -29,7 +29,7 @@
             android:exported="false" />
         <activity
             android:name=".NutritionActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".FitnessNewsActivity"
             android:exported="false" />

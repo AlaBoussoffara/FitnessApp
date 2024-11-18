@@ -114,13 +114,13 @@
                 android:layout_weight="1">
 
                 <com.codingweeks.fitnessapp.CustomProgressBar
-                    android:id="@+id/customProgressBar1"
+                    android:id="@+id/caloriesIntakeProgressBar"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1" />
 
                 <com.codingweeks.fitnessapp.CustomProgressBar
-                    android:id="@+id/customProgressBar2"
+                    android:id="@+id/caloriesBurnedProgressBar"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1" />

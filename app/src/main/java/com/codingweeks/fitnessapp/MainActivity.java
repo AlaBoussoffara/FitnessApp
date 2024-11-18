@@ -1,26 +1,45 @@
 package com.codingweeks.fitnessapp;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        showStats();
+    }
+    public void showStats(){
+        SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 3000);
+        int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
+        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 1500);
+        int steps = sharedPreferences.getInt("Steps", 0);
+        int bmi = sharedPreferences.getInt("BMI", 0);
 
-        CustomProgressBar customProgressBar1 = findViewById(R.id.customProgressBar1);
-        customProgressBar1.setMaxProgress(2900);
-        customProgressBar1.setProgress(3559);
-        customProgressBar1.animateProgress(2000);
+        CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
+        caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
+        caloriesIntakeProgressBar.setProgress(caloriesIntake);
+        caloriesIntakeProgressBar.animateProgress(2000);
 
-        CustomProgressBar customProgressBar2 = findViewById(R.id.customProgressBar2);
-        customProgressBar2.setMaxProgress(1800);
-        customProgressBar2.setProgress(1249);
-        customProgressBar2.animateProgress(2000);
+        CustomProgressBar caloriesBurnedProgressBar = findViewById(R.id.caloriesBurnedProgressBar);
+        caloriesBurnedProgressBar.setMaxProgress(caloriesBurnedMax);
+        caloriesBurnedProgressBar.setProgress(caloriesBurned);
+        caloriesBurnedProgressBar.animateProgress(2000);
+
+        TextView textViewStepsValue = findViewById(R.id.textViewStepsValue);
+        textViewStepsValue.setText(String.valueOf(steps));
+
+        TextView textViewBMIValue = findViewById(R.id.textViewBMIValue);
+        textViewBMIValue.setText(String.valueOf(bmi));
     }
     public void moreInfo(View view) {
         Intent intent = new Intent(this, MoreInfoActivity.class);
