@@ -12,6 +12,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="175dp"
+        android:gravity="center"
         android:text="Welcome to Our FitnessApp"
         app:layout_constraintTop_toTopOf="parent"
         tools:layout_editor_absoluteX="118dp" />
@@ -21,6 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="75dp"
+        android:gravity="center"
         android:text="With Us You Will Reach Your Full Potential"
         app:layout_constraintTop_toBottomOf="@+id/textView"
         tools:layout_editor_absoluteX="75dp" />

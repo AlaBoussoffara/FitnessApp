@@ -18,8 +18,8 @@ public class MainActivity extends AppCompatActivity {
         customProgressBar1.animateProgress(2000);
 
         CustomProgressBar customProgressBar2 = findViewById(R.id.customProgressBar2);
-        customProgressBar2.setMaxProgress(1800); // Set max progress to 2900
-        customProgressBar2.setProgress(1249); // Set initial progress to 100
+        customProgressBar2.setMaxProgress(1800);
+        customProgressBar2.setProgress(1249);
         customProgressBar2.animateProgress(2000);
     }
     public void moreInfo(View view) {
