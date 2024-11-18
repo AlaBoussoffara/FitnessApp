@@ -10,59 +10,80 @@
 
     <Button
         android:id="@+id/buttonProfile"
-        android:layout_width="150dp"
-        android:layout_height="50dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginBottom="30dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="20dp"
         android:onClick="profile"
         android:text="Profile"
         app:layout_constraintBottom_toTopOf="@+id/buttonFitnessNews"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/buttonNutrition"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cardView" />
 
     <Button
         android:id="@+id/buttonNutrition"
-        android:layout_width="150dp"
-        android:layout_height="50dp"
-        android:layout_marginEnd="50dp"
-        android:layout_marginBottom="30dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="20dp"
         android:text="Nutrition"
         app:layout_constraintBottom_toTopOf="@+id/buttonNearMe"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/buttonProfile"
+        app:layout_constraintTop_toBottomOf="@+id/cardView" />
 
     <Button
         android:id="@+id/buttonNearMe"
-        android:layout_width="150dp"
-        android:layout_height="50dp"
-        android:layout_marginEnd="50dp"
-        android:layout_marginBottom="100dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="75dp"
         android:onClick="nearMe"
         android:text="Near Me"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/buttonFitnessNews"
+        app:layout_constraintTop_toBottomOf="@+id/buttonNutrition" />
 
     <Button
         android:id="@+id/buttonFitnessNews"
-        android:layout_width="150dp"
-        android:layout_height="50dp"
-        android:layout_marginStart="50dp"
-        android:layout_marginBottom="100dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="75dp"
         android:onClick="fitnessNews"
         android:text="Fitness News"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintEnd_toStartOf="@+id/buttonNearMe"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/buttonProfile" />
 
     <androidx.cardview.widget.CardView
+        android:id="@+id/cardView"
         android:layout_width="0dp"
-        android:layout_height="400dp"
+        android:layout_height="0dp"
         android:layout_marginStart="5dp"
-        android:layout_marginTop="5dp"
         android:layout_marginEnd="5dp"
+        android:layout_marginBottom="250dp"
         android:clickable="true"
         android:focusable="true"
         android:onClick="moreInfo"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0">
 
         <TableLayout
             android:layout_width="match_parent"
@@ -70,17 +91,20 @@
 
             <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:layout_weight="1">
 
                 <com.codingweeks.fitnessapp.CustomProgressBar
                     android:id="@+id/customProgressBar1"
-                    android:layout_width="200dp"
-                    android:layout_height="200dp" />
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
 
                 <com.codingweeks.fitnessapp.CustomProgressBar
                     android:id="@+id/customProgressBar2"
-                    android:layout_width="200dp"
-                    android:layout_height="200dp" />
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
             </TableRow>
 
             <TableRow
@@ -91,6 +115,7 @@
                     android:id="@+id/textViewCaloriesIntake"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:text="Calories Intake"
                     android:textAlignment="center"
                     android:textSize="15sp" />
@@ -99,6 +124,7 @@
                     android:id="@+id/textViewCaloriesBurned"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:text="Calories Burned"
                     android:textAlignment="center"
                     android:textSize="15sp" />
@@ -114,6 +140,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="50dp"
+                    android:layout_weight="1"
                     android:text="BMI:" />
 
                 <TextView
@@ -121,6 +148,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginTop="50dp"
+                    android:layout_weight="2"
                     android:text="23" />
             </TableRow>
 
@@ -132,12 +160,14 @@
                     android:id="@+id/textViewSteps"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:text="Steps today:" />
 
                 <TextView
                     android:id="@+id/textViewStepsValue"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_weight="2"
                     android:text="1785" />
             </TableRow>
 
@@ -151,6 +181,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginTop="50dp"
                     android:layout_span="2"
+                    android:layout_weight="1"
                     android:text="Tab For More Details"
                     android:textAlignment="center"
                     android:textSize="20sp" />
