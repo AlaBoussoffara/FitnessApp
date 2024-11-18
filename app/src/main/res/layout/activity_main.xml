@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:onClick="nutrition"
     tools:context=".MainActivity">
 
     <Button
         android:id="@+id/buttonProfile"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="50dp"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="30dp"
         android:layout_marginEnd="10dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="10dp"
         android:onClick="profile"
         android:text="Profile"
-        app:layout_constraintBottom_toTopOf="@+id/buttonFitnessNews"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@id/buttonNearMe"
         app:layout_constraintEnd_toStartOf="@+id/buttonNutrition"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cardView" />
@@ -28,12 +29,13 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="10dp"
         android:onClick="nutrition"
         android:text="Nutrition"
-        app:layout_constraintBottom_toTopOf="@+id/buttonNearMe"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonSportSelection"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/buttonProfile"
         app:layout_constraintTop_toBottomOf="@+id/cardView" />
@@ -42,32 +44,48 @@
         android:id="@+id/buttonNearMe"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="25dp"
         android:layout_marginTop="10dp"
-        android:layout_marginEnd="30dp"
-        android:layout_marginBottom="75dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="15dp"
         android:onClick="nearMe"
         android:text="Near Me"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonFitnessNews"
+        app:layout_constraintEnd_toStartOf="@id/buttonSportSelection"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/buttonProfile" />
+
+    <Button
+        android:id="@+id/buttonSportSelection"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="25dp"
+        android:layout_marginBottom="15dp"
+        android:onClick="sportSelection"
+        android:text="Sport Selection"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/buttonFitnessNews"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/buttonFitnessNews"
+        app:layout_constraintStart_toEndOf="@id/buttonNearMe"
         app:layout_constraintTop_toBottomOf="@+id/buttonNutrition" />
 
     <Button
         android:id="@+id/buttonFitnessNews"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="75dp"
+        android:layout_marginStart="110dp"
+        android:layout_marginEnd="110dp"
+        android:layout_marginBottom="30dp"
         android:onClick="fitnessNews"
         android:text="Fitness News"
+        android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/buttonNearMe"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/buttonProfile" />
+        app:layout_constraintTop_toBottomOf="@id/buttonSportSelection" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView"
@@ -140,6 +158,7 @@
                     android:id="@+id/textViewBMI"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="50dp"
                     android:layout_weight="1"
                     android:text="BMI:" />
@@ -161,6 +180,7 @@
                     android:id="@+id/textViewSteps"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:text="Steps today:" />
 
@@ -183,7 +203,7 @@
                     android:layout_marginTop="50dp"
                     android:layout_span="2"
                     android:layout_weight="1"
-                    android:text="Tab For More Details"
+                    android:text="Tap For More Details"
                     android:textAlignment="center"
                     android:textSize="20sp" />
             </TableRow>

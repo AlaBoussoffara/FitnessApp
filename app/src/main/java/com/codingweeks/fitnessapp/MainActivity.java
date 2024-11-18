@@ -42,4 +42,8 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, FitnessNewsActivity.class);
         startActivity(intent);
     }
+    public void sportSelection(View view) {
+        Intent intent = new Intent(this, SportSelectionActivity.class);
+        startActivity(intent);
+    }
 }
