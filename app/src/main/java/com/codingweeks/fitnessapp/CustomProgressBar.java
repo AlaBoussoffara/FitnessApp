@@ -26,7 +26,7 @@ public class CustomProgressBar extends View {
 
     private float segmentGapAngle = 1f; // Gap angle between segments
     private float segmentWidth = 25f; // Segment width
-    private int gradientType = 0;
+    private int gradientType = 5;
     private int overflowColor = 0xFFFF0000;
 
 
@@ -170,9 +170,9 @@ public class CustomProgressBar extends View {
 
         switch (gradientType) {
             case 0:
-                // Gradient from Red to Red
-                startColor = 0xFFFF0000;
-                endColor = 0xFFFF0000;
+                // Gradient from Green to Green
+                startColor = 0xFF00FF00;
+                endColor = 0xFF00FF00;
                 break;
             case 1:
                 // Gradient Orange to Orange
@@ -185,9 +185,10 @@ public class CustomProgressBar extends View {
                 endColor = 0xFFFFFF00;
                 break;
             case 3:
-                // Gradient Green to Green
-                startColor = 0xFF00FF00;
-                endColor = 0xFF00FF00;
+                // Gradient Red to Red
+                startColor = 0xFFFF0000;
+                endColor = 0xFFFF0000;
+                break;
             default:
                 // Default gradient from Blue to Green
                 startColor = 0xFF00BCD4; // Aqua Blue

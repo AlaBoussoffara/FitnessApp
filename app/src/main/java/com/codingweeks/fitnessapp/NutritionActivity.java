@@ -74,8 +74,8 @@ public class NutritionActivity extends AppCompatActivity {
         customProgressBar_protein.setMaxProgress(proteinIntakeMax);
         customProgressBar_protein.animateProgress(0, proteinIntake,2000);
 
-        customProgressBar_carbs.setGradientType(3);
-        customProgressBar_carbs.setOverflowColor(3);
+        customProgressBar_carbs.setGradientType(0);
+        customProgressBar_carbs.setOverflowColor(0);
         customProgressBar_carbs.setMaxProgress(carbsIntakeMax);
         customProgressBar_carbs.animateProgress(0, carbsIntake,2000);
 

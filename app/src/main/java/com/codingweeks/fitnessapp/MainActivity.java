@@ -32,12 +32,10 @@ public class MainActivity extends AppCompatActivity {
         int bmi = sharedPreferences.getInt("BMI", 0);
 
         CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
-        caloriesIntakeProgressBar.setGradientType(0);
         caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
         caloriesIntakeProgressBar.animateProgress(0,caloriesIntake,2000);
 
         CustomProgressBar caloriesBurnedProgressBar = findViewById(R.id.caloriesBurnedProgressBar);
-        caloriesBurnedProgressBar.setGradientType(3);
         caloriesBurnedProgressBar.setMaxProgress(caloriesBurnedMax);
         caloriesBurnedProgressBar.animateProgress(0,caloriesBurned,2000);
 
