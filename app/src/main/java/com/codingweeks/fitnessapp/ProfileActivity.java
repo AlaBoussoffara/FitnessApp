@@ -52,7 +52,6 @@ public class ProfileActivity extends AppCompatActivity {
                 String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                 DateOfBirth.setText(selectedDate);
 
-                // Calculate Age
                 Calendar today = Calendar.getInstance();
                 calculatedAge = today.get(Calendar.YEAR) - selectedYear;
 
