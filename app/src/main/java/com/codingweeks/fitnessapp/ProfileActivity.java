@@ -4,15 +4,21 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class ProfileActivity extends AppCompatActivity {
-    int calculatedAge;
+
+    private int calculatedAge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,13 +63,13 @@ public class ProfileActivity extends AppCompatActivity {
                     ProfileActivity.this, (view, selectedYear, selectedMonth, selectedDay) -> {
                 String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                 DateOfBirth.setText(selectedDate);
-
                 Calendar today = Calendar.getInstance();
                 calculatedAge = today.get(Calendar.YEAR) - selectedYear;
-
-                if (today.get(Calendar.DAY_OF_YEAR) < calendar.get(Calendar.DAY_OF_YEAR)) {
+                if ((today.get(Calendar.MONTH) < selectedMonth) ||
+                        (today.get(Calendar.MONTH) == selectedMonth && today.get(Calendar.DAY_OF_MONTH) < selectedDay)) {
                     calculatedAge--;
                 }
+                Age.setText(String.valueOf(calculatedAge));
             },
                     year,
                     month,
@@ -113,7 +119,7 @@ public class ProfileActivity extends AppCompatActivity {
                         Toast.makeText(this, "Invalid email", Toast.LENGTH_SHORT).show();
                     } else {
 
-                        Toast.makeText(this, "Saved Profile \nName: " + fullName, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "Profile saved successfully!", Toast.LENGTH_LONG).show();
 
                         editor.putString("FullName", fullName);
                         editor.putString("DateOfBirth", DateOfBirth.getText().toString());
@@ -153,6 +159,7 @@ public class ProfileActivity extends AppCompatActivity {
                     }
                 }
         );
+
         String fullName = sharedPreferences.getString("FullName", "");
         String dateOfBirth = sharedPreferences.getString("DateOfBirth", "");
         String gender = sharedPreferences.getString("Gender", "");
@@ -168,9 +175,33 @@ public class ProfileActivity extends AppCompatActivity {
         spinnerGender.setSelection(genderAdapter.getPosition(gender));
         Weight.setText(weight);
         Height.setText(height);
-        Age.setText(String.valueOf(age));
         spinnerDietType.setSelection(dietAdapter.getPosition(dietType));
         spinnerActivity.setSelection(activityAdapter.getPosition(activity));
         emailField.setText(email);
+        if (age > 0) {
+            Age.setText(String.valueOf(age));
+        } else {
+            Age.setText("");
+        }
+        if (!TextUtils.isEmpty(dateOfBirth)) {
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                Date date = sdf.parse(dateOfBirth);
+                if (date != null) {
+                    Calendar birthDate = Calendar.getInstance();
+                    birthDate.setTime(date);
+
+                    Calendar today = Calendar.getInstance();
+                    calculatedAge = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
+                    if ((today.get(Calendar.MONTH) < birthDate.get(Calendar.MONTH)) ||
+                            (today.get(Calendar.MONTH) == birthDate.get(Calendar.MONTH) &&
+                                    today.get(Calendar.DAY_OF_MONTH) < birthDate.get(Calendar.DAY_OF_MONTH))) {
+                        calculatedAge--;
+                    }
+                }
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+        }
     }
 }

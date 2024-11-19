@@ -78,12 +78,13 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
-        <EditText
+        <TextView
             android:id="@+id/Age"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Enter your age"
             android:inputType="number"
+            android:textSize="16sp"
             android:padding="12dp"
             android:layout_marginBottom="8dp" />
 
@@ -174,7 +175,7 @@
             android:text="By entering my email in the application, I agree to receive sports news and personalized recommendations directly to my Mailbox."
             android:textSize="11sp"
             android:layout_marginBottom="4dp"
-        android:textStyle="italic" />
+            android:textStyle="italic" />
 
         <Button
             android:id="@+id/btnSaveProfile"
