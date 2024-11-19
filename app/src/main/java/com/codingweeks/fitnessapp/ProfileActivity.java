@@ -173,16 +173,12 @@ public class ProfileActivity extends AppCompatActivity {
         FullName.setText(fullName);
         DateOfBirth.setText(dateOfBirth);
         spinnerGender.setSelection(genderAdapter.getPosition(gender));
+        Age.setText(String.valueOf(age));
         Weight.setText(weight);
         Height.setText(height);
         spinnerDietType.setSelection(dietAdapter.getPosition(dietType));
         spinnerActivity.setSelection(activityAdapter.getPosition(activity));
         emailField.setText(email);
-        if (age > 0) {
-            Age.setText(String.valueOf(age));
-        } else {
-            Age.setText("");
-        }
         if (!TextUtils.isEmpty(dateOfBirth)) {
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
