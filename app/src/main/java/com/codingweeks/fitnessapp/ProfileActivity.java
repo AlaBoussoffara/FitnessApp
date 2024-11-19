@@ -17,9 +17,6 @@ import java.util.Date;
 import java.util.Locale;
 
 public class ProfileActivity extends AppCompatActivity {
-
-    private int calculatedAge;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,12 +61,12 @@ public class ProfileActivity extends AppCompatActivity {
                 String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                 DateOfBirth.setText(selectedDate);
                 Calendar today = Calendar.getInstance();
-                calculatedAge = today.get(Calendar.YEAR) - selectedYear;
+                int age = today.get(Calendar.YEAR) - selectedYear;
                 if ((today.get(Calendar.MONTH) < selectedMonth) ||
                         (today.get(Calendar.MONTH) == selectedMonth && today.get(Calendar.DAY_OF_MONTH) < selectedDay)) {
-                    calculatedAge--;
+                    age--;
                 }
-                Age.setText(String.valueOf(calculatedAge));
+                Age.setText(String.valueOf(age));
             },
                     year,
                     month,
@@ -84,6 +81,7 @@ public class ProfileActivity extends AppCompatActivity {
 
                     String fullName = FullName.getText().toString().trim();
                     String gender = spinnerGender.getSelectedItem().toString();
+                    int age = Integer.parseInt(Age.getText().toString().trim());
                     String dietType = spinnerDietType.getSelectedItem().toString();
                     String weight = Weight.getText().toString().trim();
                     String height = Height.getText().toString().trim();
@@ -91,23 +89,23 @@ public class ProfileActivity extends AppCompatActivity {
                     String email = emailField.getText().toString();
 
 
-                    if (fullName.equals("")) {
+                    if (fullName.isEmpty()) {
                         Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
 
-                    } else if (calculatedAge <= 12 && calculatedAge >= 0) {
+                    } else if (age <= 12 && age >= 0) {
                         Toast.makeText(this, "Sorry..You must be +12 Years old", Toast.LENGTH_SHORT).show();
 
-                    } else if (calculatedAge < 0) {
+                    } else if (age < 0) {
                         Toast.makeText(this, "Please enter a valid Date of birth", Toast.LENGTH_SHORT).show();
 
 
                     } else if (gender.equals("Select your gender")) {
                         Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
 
-                    } else if (weight.equals("")) {
+                    } else if (weight.isEmpty()) {
                         Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
 
-                    } else if (height.equals("")) {
+                    } else if (height.isEmpty()) {
                         Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
 
                     } else if (dietType.equals("Select your diet")) {
@@ -124,7 +122,7 @@ public class ProfileActivity extends AppCompatActivity {
                         editor.putString("FullName", fullName);
                         editor.putString("DateOfBirth", DateOfBirth.getText().toString());
                         editor.putString("Gender", gender);
-                        editor.putInt("Age", calculatedAge);
+                        editor.putInt("Age", age);
                         editor.putString("Weight", weight);
                         editor.putString("Height", height);
                         editor.putString("DietType", dietType);
@@ -135,7 +133,7 @@ public class ProfileActivity extends AppCompatActivity {
                             editor.putBoolean("isFirstRun", false);
                         }
 
-                        int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * calculatedAge);
+                        int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * age);
                         if (gender.equals("Male")) {
                             caloriesIntakeMax = caloriesIntakeMax + 5;
                         } else {
@@ -163,7 +161,6 @@ public class ProfileActivity extends AppCompatActivity {
         String fullName = sharedPreferences.getString("FullName", "");
         String dateOfBirth = sharedPreferences.getString("DateOfBirth", "");
         String gender = sharedPreferences.getString("Gender", "");
-        int age = sharedPreferences.getInt("Age", 0);
         String weight = sharedPreferences.getString("Weight", "");
         String height = sharedPreferences.getString("Height", "");
         String dietType = sharedPreferences.getString("DietType", "");
@@ -173,12 +170,12 @@ public class ProfileActivity extends AppCompatActivity {
         FullName.setText(fullName);
         DateOfBirth.setText(dateOfBirth);
         spinnerGender.setSelection(genderAdapter.getPosition(gender));
-        Age.setText(String.valueOf(age));
         Weight.setText(weight);
         Height.setText(height);
         spinnerDietType.setSelection(dietAdapter.getPosition(dietType));
         spinnerActivity.setSelection(activityAdapter.getPosition(activity));
         emailField.setText(email);
+
         if (!TextUtils.isEmpty(dateOfBirth)) {
             try {
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
@@ -186,18 +183,22 @@ public class ProfileActivity extends AppCompatActivity {
                 if (date != null) {
                     Calendar birthDate = Calendar.getInstance();
                     birthDate.setTime(date);
-
                     Calendar today = Calendar.getInstance();
-                    calculatedAge = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
-                    if ((today.get(Calendar.MONTH) < birthDate.get(Calendar.MONTH)) ||
+                    int age = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
+                    if (today.get(Calendar.MONTH) < birthDate.get(Calendar.MONTH) ||
                             (today.get(Calendar.MONTH) == birthDate.get(Calendar.MONTH) &&
                                     today.get(Calendar.DAY_OF_MONTH) < birthDate.get(Calendar.DAY_OF_MONTH))) {
-                        calculatedAge--;
+                        age--;
                     }
+                    Age.setText(String.valueOf(age));
+                    editor.putInt("Age", age);
+                    editor.apply();
                 }
             } catch (ParseException e) {
                 e.printStackTrace();
             }
+        } else {
+            Age.setText("0");
         }
     }
 }
