@@ -86,6 +86,7 @@ public class NutritionActivity extends AppCompatActivity {
                 for (String suggestion : suggestions) {
                     if (suggestion.toLowerCase().contains(input)) {
                         filteredSuggestions.add(suggestion);
+                        System.out.println(input, suggestion);
                     }
                 }
 
@@ -146,7 +147,7 @@ public class NutritionActivity extends AppCompatActivity {
         fatIntake = sharedPreferences.getInt("FatIntake", 0);
         carbsIntake = sharedPreferences.getInt("CarbsIntake", 0);
 
-        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 0);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 100);
         int fatIntakeMax= sharedPreferences.getInt("FatIntakeMax", 100);
         int proteinIntakeMax= sharedPreferences.getInt("ProteinIntakeMax", 100);
         int carbsIntakeMax= sharedPreferences.getInt("CarbsIntakeMax", 500);
