@@ -95,8 +95,8 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <com.codingweeks.fitnessapp.CustomProgressBarHydratation
-                android:id="@+id/customProgressBarHydratation"
+            <com.codingweeks.fitnessapp.CustomProgressBarHydration
+                android:id="@+id/customProgressBarHydration"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_gravity="center_vertical"
@@ -109,7 +109,7 @@
                 android:layout_weight="0"
                 android:gravity="center"
                 android:text="Hydration"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>

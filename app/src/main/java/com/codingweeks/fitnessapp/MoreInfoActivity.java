@@ -11,7 +11,7 @@ public class MoreInfoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_more_info);
-        CustomProgressBarHydratation customProgressBarHydratation=findViewById(R.id.customProgressBarHydratation);
+        CustomProgressBarHydration customProgressBarHydratation=findViewById(R.id.customProgressBarHydration);
 
 
 
