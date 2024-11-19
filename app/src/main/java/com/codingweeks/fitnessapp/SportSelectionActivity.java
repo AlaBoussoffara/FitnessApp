@@ -16,13 +16,12 @@ public class SportSelectionActivity extends AppCompatActivity {
     Spinner typeSpinner, sportSpinner, hourSpinner;
     TextView caloriesText;
     Button saveButton, addButton;
-    int nbr_minutes= 0;
-    int calories_par_heure=0;
+    int nbr_minutes = 0;
+    int calories_per_hour = 0;
     int caloriesActivity;
-    int caloriesBurned ;
+    int caloriesBurned;
     LinearLayout cardContainer;
     CustomProgressBar customProgressBar;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,9 +33,9 @@ public class SportSelectionActivity extends AppCompatActivity {
         int caloriesBurnedMax = sharedPreferences.getInt("caloriesBurnedMax", 1000);
         caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
 
-        customProgressBar = findViewById(R.id.customProgressBarActivity);
+        customProgressBar = findViewById(R.id.customProgressBar);
         customProgressBar.setMaxProgress(caloriesBurnedMax);
-        customProgressBar.animateProgress(0,caloriesBurned,2000);
+        customProgressBar.animateProgress(0, caloriesBurned, 2000);
 
         caloriesText = findViewById(R.id.calories_text);
         cardContainer = findViewById(R.id.card_container);
@@ -61,51 +60,52 @@ public class SportSelectionActivity extends AppCompatActivity {
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         typeSpinner.setAdapter(typeAdapter);
 
-        // Ajouter un écouteur pour capturer les sélections
+        // Add a listener to capture selections
         sportSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selectedSport = parent.getItemAtPosition(position).toString();
-                if ("Course à pied".equals(selectedSport)) {
-                    calories_par_heure = 800;
-                } else if ("Natation".equals(selectedSport)) {
-                    calories_par_heure = 900;
-                } else if ("Cyclisme".equals(selectedSport)) {
-                    calories_par_heure = 850;
+                if ("Running".equals(selectedSport)) {
+                    calories_per_hour = 800;
+                } else if ("Swimming".equals(selectedSport)) {
+                    calories_per_hour = 900;
+                } else if ("Cycling".equals(selectedSport)) {
+                    calories_per_hour = 850;
                 } else if ("Yoga".equals(selectedSport)) {
-                    calories_par_heure = 200;
-                } else if ("Musculation".equals(selectedSport)) {
-                    calories_par_heure = 300;
+                    calories_per_hour = 200;
+                } else if ("Weight Training".equals(selectedSport)) {
+                    calories_per_hour = 300;
                 } else {
-                    calories_par_heure = 0;
+                    calories_per_hour = 0;
                 }
                 updateCalories();
 
                 selectedSport = parent.getItemAtPosition(position).toString();
 
-                // Mise à jour des types selon le sport sélectionné
+                // Update types based on selected sport
                 typeAdapter.clear();
                 switch (selectedSport) {
-                    case "Course à pied":
+                    case "Running":
                         typeAdapter.addAll("Jogging", "Sprint", "Trail");
                         break;
-                    case "Natation":
-                        typeAdapter.addAll("Crawl", "Papillon", "Brasse");
+                    case "Swimming":
+                        typeAdapter.addAll("Freestyle", "Butterfly", "Breaststroke");
                         break;
-                    case "Cyclisme":
-                        typeAdapter.addAll("Route", "VTT", "Piste");
+                    case "Cycling":
+                        typeAdapter.addAll("Road", "Mountain Biking", "Track");
                         break;
                     case "Yoga":
                         typeAdapter.addAll("Hatha", "Vinyasa", "Ashtanga");
                         break;
-                    case "Musculation":
-                        typeAdapter.addAll("Haltères", "Poids de corps", "Machines");
+                    case "Weight Training":
+                        typeAdapter.addAll("Dumbbells", "Body Weight", "Machines");
                         break;
                     default:
-                        typeAdapter.addAll("Aucun type disponible");
+                        typeAdapter.addAll("No type available");
                 }
                 typeAdapter.notifyDataSetChanged();
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
 
@@ -128,61 +128,61 @@ public class SportSelectionActivity extends AppCompatActivity {
                     case "45 minutes":
                         nbr_minutes = 45;
                         break;
-                    case "1 heure":
+                    case "1 hour":
                         nbr_minutes = 60;
                         break;
-                    case "1 heure et demi":
+                    case "1 and a half hours":
                         nbr_minutes = 90;
                         break;
                     default:
                         nbr_minutes = 0;
                 }
-                // mise à jour de l'affichage
+                // Update the display
                 System.out.println(nbr_minutes);
                 updateCalories();
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> parent) {
 
             }
         });
 
-
-        // Le bouton add
+        // The add button
         addButton = findViewById(R.id.add_button);
         addButton.setOnClickListener(v -> {
-            // Enregistrer les informations
+            // Save the information
 
-            //mise à jour du total
+            // Update the total
             caloriesBurned = caloriesBurned + caloriesActivity;
-            customProgressBar.animateProgress(customProgressBar.getProgress(),caloriesBurned,2000);
-            editor.putInt("CaloriesBurned",caloriesBurned);
+            customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesBurned, 2000);
+            editor.putInt("CaloriesBurned", caloriesBurned);
             editor.apply();
 
-            // Réinitialiser les sélections pour choisir un autre sport
-            sportSpinner.setSelection(0);  // Réinitialiser le sport
-            hourSpinner.setSelection(0);   // Réinitialiser la durée
-            caloriesText.setText("Calories dépensées: 0");  // Réinitialiser l'affichage des calories
+            // Reset the selections to choose another sport
+            sportSpinner.setSelection(0);  // Reset the sport
+            hourSpinner.setSelection(0);   // Reset the duration
+            caloriesText.setText("Calories burned: 0");  // Reset the calorie display
         });
 
-        // Le bouton save
+        // The save button
         saveButton = findViewById(R.id.save_button);
         saveButton.setOnClickListener(v -> {
             // Check if a card with the same sport, duration, and type already exists
 
-            // Ajouter une nouvelle carte
+            // Add a new card
             View card = getLayoutInflater().inflate(R.layout.card_item, cardContainer, false);
 
-            // Configurer les textes de la carte
+            // Set up the card texts
             TextView sportText = card.findViewById(R.id.sport_text);
             TextView durationText = card.findViewById(R.id.duration_text);
             TextView typeText = card.findViewById(R.id.type_text);
 
-            sportText.setText("Sport : " + sportSpinner.getSelectedItem().toString());
-            durationText.setText("Durée : " + hourSpinner.getSelectedItem().toString());
-            typeText.setText("Type : " + typeSpinner.getSelectedItem().toString());
+            sportText.setText("Sport: " + sportSpinner.getSelectedItem().toString());
+            durationText.setText("Duration: " + hourSpinner.getSelectedItem().toString());
+            typeText.setText("Type: " + typeSpinner.getSelectedItem().toString());
 
-            // Ajouter un bouton pour supprimer la carte
+            // Add a button to delete the card
             Button deleteButton = card.findViewById(R.id.delete_button);
             deleteButton.setOnClickListener(deleteView -> {
                 cardContainer.removeView(card);
@@ -191,11 +191,11 @@ public class SportSelectionActivity extends AppCompatActivity {
             for (int i = 0; i < cardContainer.getChildCount(); i++) {
                 View existingCard = cardContainer.getChildAt(i);
                 String existingSport = ((TextView) existingCard.findViewById(R.id.sport_text))
-                        .getText().toString().replace("Sport : ", "");
+                        .getText().toString().replace("Sport: ", "");
                 String existingDuration = ((TextView) existingCard.findViewById(R.id.duration_text))
-                        .getText().toString().replace("Durée : ", "");
+                        .getText().toString().replace("Duration: ", "");
                 String existingType = ((TextView) existingCard.findViewById(R.id.type_text))
-                        .getText().toString().replace("Type : ", "");
+                        .getText().toString().replace("Type: ", "");
 
                 if (existingSport.equals(sportSpinner.getSelectedItem().toString())
                         && existingDuration.equals(hourSpinner.getSelectedItem().toString())
@@ -206,9 +206,9 @@ public class SportSelectionActivity extends AppCompatActivity {
             }
             card.setOnClickListener(cardView -> {
                 // Extract the sport, duration, and type from the card
-                String sport = sportText.getText().toString().replace("Sport : ", "").trim();
-                String duration = durationText.getText().toString().replace("Durée : ", "").trim();
-                String type = typeText.getText().toString().replace("Type : ", "").trim();
+                String sport = sportText.getText().toString().replace("Sport: ", "").trim();
+                String duration = durationText.getText().toString().replace("Duration: ", "").trim();
+                String type = typeText.getText().toString().replace("Type: ", "").trim();
 
                 // Set the selections in the spinners
                 setSpinnerSelection(sportSpinner, sport);
@@ -223,14 +223,15 @@ public class SportSelectionActivity extends AppCompatActivity {
                 cardContainer.addView(card);
             }
 
-
         });
     }
-    // Méthode pour mettre à jour les calories affichées
+
+    // Method to update the displayed calories
     private void updateCalories() {
-        caloriesActivity = (calories_par_heure * nbr_minutes) / 60; // Calcul
-        caloriesText.setText("Calories dépensées: " + caloriesActivity);
+        caloriesActivity = (calories_per_hour * nbr_minutes) / 60; // Calculation
+        caloriesText.setText("Calories burned: " + caloriesActivity);
     }
+
     private void setSpinnerSelection(Spinner spinner, String value) {
         for (int i = 0; i < spinner.getAdapter().getCount(); i++) {
             if (spinner.getAdapter().getItem(i).toString().equals(value)) {
