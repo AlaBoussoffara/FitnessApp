@@ -39,12 +39,14 @@ public class MainActivity extends AppCompatActivity {
             caloriesIntakeMax_Value=caloriesIntakeMax_Value-350;
         }
 
+
+
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
         int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", caloriesIntakeMax_Value);
         int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
         int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 1500);
         int steps = sharedPreferences.getInt("Steps", 0);
-        int bmi = sharedPreferences.getInt("BMI", 0);
+        int bmi = sharedPreferences.getInt("BMI",(int)(Integer.parseInt(sharedPreferences1.getString("weight",""))/Math.pow(0.01*Integer.parseInt(sharedPreferences1.getString("height","")),2)));
 
         CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
         caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
