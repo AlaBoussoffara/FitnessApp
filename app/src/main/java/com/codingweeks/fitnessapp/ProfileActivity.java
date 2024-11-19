@@ -123,8 +123,8 @@ public class ProfileActivity extends AppCompatActivity {
                         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
                         SharedPreferences.Editor editor = sharedPreferences.edit();
                         boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
-                        editor.putString("name", fullName);
-                        editor.putString("gender", gender);
+                        editor.putString("Name", fullName);
+                        editor.putString("Gender", gender);
                         editor.putString("dietType", dietType);
                         editor.putString("weight", weight);
                         editor.putString("height", height);

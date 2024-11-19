@@ -24,29 +24,28 @@ public class MainActivity extends AppCompatActivity {
     }
     public void showStats(){
         SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
-        SharedPreferences sharedPreferences1 = getSharedPreferences("MyPrefs", MODE_PRIVATE);
-        int caloriesIntakeMax_Value=(int)(10*Integer.parseInt(sharedPreferences1.getString("weight",""))+6.25*Integer.parseInt(sharedPreferences1.getString("height",""))-5*sharedPreferences1.getInt("age",-1));
-        if(sharedPreferences1.getString("gender","").equals("Homme")){
-            caloriesIntakeMax_Value=caloriesIntakeMax_Value+5;
+        int caloriesIntakeMax=(int)(10*Integer.parseInt(sharedPreferences.getString("weight",""))+6.25*Integer.parseInt(sharedPreferences.getString("height",""))-5*sharedPreferences.getInt("age",-1));
+        if(sharedPreferences.getString("gender","").equals("Homme")){
+            caloriesIntakeMax=caloriesIntakeMax+5;
         }
         else{
-            caloriesIntakeMax_Value=caloriesIntakeMax_Value-161;
+            caloriesIntakeMax=caloriesIntakeMax-161;
         }
-        if (sharedPreferences1.getString("dietType","").equals("Bulk")){
-            caloriesIntakeMax_Value=caloriesIntakeMax_Value+350;
+        if (sharedPreferences.getString("dietType","").equals("Bulk")){
+            caloriesIntakeMax=caloriesIntakeMax+350;
         }
-        if (sharedPreferences1.getString("dietType","").equals("On Cut")){
-            caloriesIntakeMax_Value=caloriesIntakeMax_Value-350;
+        if (sharedPreferences.getString("dietType","").equals("On Cut")){
+            caloriesIntakeMax=caloriesIntakeMax-350;
         }
 
 
 
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
-        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", caloriesIntakeMax_Value);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 0);
         int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
-        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 1500);
+        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 0);
         int steps = sharedPreferences.getInt("Steps", 0);
-        int bmi = sharedPreferences.getInt("BMI",(int)(Integer.parseInt(sharedPreferences1.getString("weight",""))/Math.pow(0.01*Integer.parseInt(sharedPreferences1.getString("height","")),2)));
+        int bmi = sharedPreferences.getInt("BMI",(int)(Integer.parseInt(sharedPreferences.getString("weight",""))/Math.pow(0.01*Integer.parseInt(sharedPreferences.getString("height","")),2)));
 
         CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
         caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
