@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="sports_array">
-        <item></item>
+        <item>Choisir</item>
         <item>Course à pied</item>
         <item>Natation</item>
         <item>Cyclisme</item>
@@ -10,7 +10,7 @@
     </string-array>
 
     <string-array name="hours_array">
-        <item></item>
+        <item>Choisir</item>
         <item>15 minutes</item>
         <item>30 minutes</item>
         <item>45 minutes</item>

@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
 
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
@@ -28,7 +31,7 @@
             android:exported="false" />
         <activity
             android:name=".NearMeActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".NutritionActivity"
             android:exported="true" />
