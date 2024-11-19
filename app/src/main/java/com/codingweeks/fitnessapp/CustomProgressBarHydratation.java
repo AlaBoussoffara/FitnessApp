@@ -10,7 +10,7 @@ import android.view.View;
 public class CustomProgressBarHydratation extends View {
 
     private int progress = 50; // Valeur de progression initiale (50%)
-    private Paint paintProgress, paintBackground, paintGraduations;
+    private Paint paintProgress, paintBackground, paintGraduations, paintLines;
     private int maxProgress = 100;
 
     public CustomProgressBarHydratation(Context context) {
@@ -24,18 +24,26 @@ public class CustomProgressBarHydratation extends View {
     }
 
     private void init() {
-        // Initialisation des Paints pour dessiner la barre de progression et les graduations
+        // Peinture pour la barre de progression
         paintProgress = new Paint();
-        paintProgress.setColor(Color.BLUE); // Couleur de la barre de progression
+        paintProgress.setColor(Color.CYAN);
         paintProgress.setStyle(Paint.Style.FILL);
 
+        // Peinture pour le fond
         paintBackground = new Paint();
-        paintBackground.setColor(Color.LTGRAY); // Couleur de fond
+        paintBackground.setColor(Color.LTGRAY);
         paintBackground.setStyle(Paint.Style.FILL);
 
+        // Peinture pour les textes de graduation
         paintGraduations = new Paint();
-        paintGraduations.setColor(Color.BLACK); // Couleur des graduations
-        paintGraduations.setTextSize(20f); // Taille du texte des graduations
+        paintGraduations.setColor(Color.BLACK);
+        paintGraduations.setTextSize(30f); // Taille du texte
+        paintGraduations.setAntiAlias(true);
+
+        // Peinture pour les lignes de graduation
+        paintLines = new Paint();
+        paintLines.setColor(Color.DKGRAY);
+        paintLines.setStrokeWidth(2f); // Épaisseur des lignes
     }
 
     @Override
@@ -45,8 +53,8 @@ public class CustomProgressBarHydratation extends View {
         // Dessiner le fond
         canvas.drawRect(0, 0, getWidth(), getHeight(), paintBackground);
 
-        // Calcul de la hauteur de la barre de progression en fonction du pourcentage
-        float progressHeight = (getHeight() * progress) / 100f;
+        // Calculer la hauteur de la barre de progression
+        float progressHeight = (getHeight() * progress) / (float) maxProgress;
 
         // Dessiner la barre de progression
         canvas.drawRect(0, getHeight() - progressHeight, getWidth(), getHeight(), paintProgress);
@@ -55,25 +63,49 @@ public class CustomProgressBarHydratation extends View {
         drawGraduations(canvas);
     }
 
-    // Méthode pour dessiner les graduations
     private void drawGraduations(Canvas canvas) {
-        int[] graduationValues = {0, 25, 50, 75, 100};
-        float step = getHeight() / 5f;
+        int[] graduationValues = {0, 25, 50, 75, 100}; // Valeurs des graduations
+        float step = getHeight() / (float) (graduationValues.length - 1); // Distance entre graduations
 
         for (int i = 0; i < graduationValues.length; i++) {
-            float y = getHeight() - (i * step) - 10; // Calcul de la position Y pour chaque graduation
-            canvas.drawText(String.valueOf(graduationValues[i]), getWidth() + 10, y, paintGraduations);
+            // Calculer la position Y pour chaque graduation
+            float y = getHeight() - (i * step);
+
+            // Dessiner la ligne de graduation
+            canvas.drawLine(0, y, getWidth(), y, paintLines);
+
+            // Dessiner le texte de graduation à droite
+            if(i!=0) {
+                canvas.drawText(
+                        String.valueOf(graduationValues[i]) + "%", // Le texte à dessiner
+                        getWidth() - 120, // Position X légèrement avant la fin de la vue
+                        y + 25, // Position Y avec un ajustement pour centrer
+                        paintGraduations
+                );
+            }
+            else{
+                canvas.drawText(
+                        String.valueOf(graduationValues[i]) + "%", // Le texte à dessiner
+                        getWidth() - 120, // Position X légèrement avant la fin de la vue
+                        y - 15, // Position Y avec un ajustement pour centrer
+                        paintGraduations
+                );
+
+            }
+
         }
+
     }
 
     // Méthode pour mettre à jour la progression
     public void setProgress(int progress) {
-        this.progress = progress;
-        invalidate(); // Redessine la vue avec la nouvelle progression
+        this.progress = Math.max(0, Math.min(progress, maxProgress)); // Limiter la progression entre 0 et 100
+        invalidate(); // Forcer le redessin
     }
 
-    // Méthode pour obtenir la valeur de la progression
+    // Méthode pour obtenir la progression actuelle
     public int getProgress() {
         return progress;
     }
 }
+

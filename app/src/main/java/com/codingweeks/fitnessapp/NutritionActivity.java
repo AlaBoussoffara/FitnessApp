@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Filter;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -51,8 +52,8 @@ public class NutritionActivity extends AppCompatActivity {
         CustomProgressBar customProgressBar_fat = findViewById(R.id.customProgressBar_Fat);
         CustomProgressBar customProgressBar_carbs = findViewById(R.id.customProgressBar_Carbs);
 
-        InputStream is =getApplicationContext().getResources().openRawResource(R.raw.food);
-        String json =convertStreamToString(is);
+        InputStream is = getApplicationContext().getResources().openRawResource(R.raw.food);
+        String json = convertStreamToString(is);
 
         try {
             jsonfoods = new JSONArray(json);
@@ -61,6 +62,7 @@ public class NutritionActivity extends AppCompatActivity {
 
             for (int i = 0; i < n; i++) {
                 suggestions[i] = jsonfoods.getJSONObject(i).getString("name");
+
             }
 
             AutoCompleteTextView editTextFood = findViewById(R.id.editText_Food);
@@ -70,65 +72,79 @@ public class NutritionActivity extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
         AutoCompleteTextView editTextFood = findViewById(R.id.editText_Food);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, suggestions);
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, new ArrayList<>());
         editTextFood.setAdapter(adapter);
+
+// Set a TextWatcher to handle text input and update the adapter with the filtered list
         editTextFood.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence charSequence, int start, int before, int after) {
-                String input = charSequence.toString().toLowerCase();
-                List<String> filteredSuggestions = new ArrayList<>();
 
-                for (String suggestion : suggestions) {
-                    if (suggestion.toLowerCase().startsWith(input)) {
-                        filteredSuggestions.add(suggestion);
-                    }
-                }
-
-
-                ArrayAdapter<String> adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
-                editTextFood.setAdapter(adapter);
             }
 
             @Override
-            public void afterTextChanged(Editable editable) {}
+            public void afterTextChanged(Editable editable) {
+                // Get the text input (case insensitive)
+                String input = editable.toString().toLowerCase();
+
+                // Filter the suggestions to only those that contain the input text
+                List<String> filteredSuggestions = new ArrayList<>();
+                for (String suggestion : suggestions) {
+                    if (suggestion.toLowerCase().contains(input)) {
+                        filteredSuggestions.add(suggestion);
+                        System.out.println(suggestion);
+                    }
+                }
+                adapter.clear();
+                adapter.addAll(filteredSuggestions);
+                adapter.notifyDataSetChanged();
+                editTextFood.setAdapter(adapter);
+            }
         });
+
 
         Button button =findViewById(R.id.Button);
         button.setOnClickListener(v -> {
             inputFood = editTextFood.getText().toString();
-            inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
 
-            readJson();
+            if (inputFood.equals("") == false && editTextQuantity.getText().toString().equals("")==false ) {
+                inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
+                readJson();
 
-            caloriesIntake =caloriesFood+ caloriesIntake;
-            proteinIntake = proteinIntake +proteinFood;
-            carbsIntake = carbsIntake +carbsFood;
-            fatIntake = fatIntake +fatFood;
+                caloriesIntake = caloriesFood + caloriesIntake;
+                proteinIntake = proteinIntake + proteinFood;
+                carbsIntake = carbsIntake + carbsFood;
+                fatIntake = fatIntake + fatFood;
 
 
-            customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake,2000);
-            customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake,2000);
-            customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake,2000);
-            customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake,2000);
+                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake, 2000);
+                customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake, 2000);
+                customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake, 2000);
+                customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake, 2000);
 
-            SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
-            SharedPreferences.Editor editor = sharedPreferences.edit();
+                SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
 
-            editor.putInt("CaloriesIntake", caloriesIntake);
-            editor.putInt("ProteinIntake", proteinIntake);
-            editor.putInt("CarbsIntake", carbsIntake);
-            editor.putInt("FatIntake", fatIntake);
-            editor.apply();
+                editor.putInt("CaloriesIntake", caloriesIntake);
+                editor.putInt("ProteinIntake", proteinIntake);
+                editor.putInt("CarbsIntake", carbsIntake);
+                editor.putInt("FatIntake", fatIntake);
+                editor.apply();
 
-            editTextFood.setText("");
-            editTextQuantity.setText("");
+                editTextFood.setText("");
+                editTextQuantity.setText("");
 
-            });
+            }
+
+        else{
+            Toast.makeText(getApplicationContext(),"please fill al the cells",Toast.LENGTH_SHORT).show();}
+
+        });
 
         SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
@@ -137,7 +153,7 @@ public class NutritionActivity extends AppCompatActivity {
         fatIntake = sharedPreferences.getInt("FatIntake", 0);
         carbsIntake = sharedPreferences.getInt("CarbsIntake", 0);
 
-        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 0);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 1000);
         int fatIntakeMax= sharedPreferences.getInt("FatIntakeMax", 100);
         int proteinIntakeMax= sharedPreferences.getInt("ProteinIntakeMax", 100);
         int carbsIntakeMax= sharedPreferences.getInt("CarbsIntakeMax", 500);

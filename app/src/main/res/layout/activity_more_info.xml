@@ -9,12 +9,13 @@
 
     <LinearLayout
         android:id="@+id/linear_layout_container"
-        android:layout_width="274dp"
-        android:layout_height="720dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/linearLayout3"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <!-- Première section : barre + texte -->
         <LinearLayout
@@ -48,7 +49,7 @@
                 android:id="@+id/customProgressBar_Carbs"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"/>
+                android:layout_weight="3" />
 
             <TextView
                 android:id="@+id/custom_bar_text_2"
@@ -69,7 +70,7 @@
                 android:id="@+id/customProgressBar_Fat"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"/>
+                android:layout_weight="3" />
 
             <TextView
                 android:id="@+id/custom_bar_text_3"
@@ -82,37 +83,40 @@
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="132dp"
-        android:layout_height="724dp"
-        android:orientation="horizontal"
-        app:layout_constraintStart_toEndOf="@+id/linear_layout_container"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/linearLayout3"
+        android:layout_width="83dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:gravity="center_vertical">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/linear_layout_container"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Section des graduations -->
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="300dp"
-            android:gravity="center_vertical"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <!-- Texte pour les graduations -->
+            <!-- Barre de Progression verticale -->
+            <com.codingweeks.fitnessapp.CustomProgressBarHydratation
+                android:id="@+id/customProgressBarHydratation"
+                android:layout_width="wrap_content"
+                android:layout_height="400dp"
+                android:layout_gravity="center_vertical" />
+
             <TextView
+                android:id="@+id/hydration_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="50"
-                android:textSize="14sp"
-                android:gravity="center"/>
-        </LinearLayout>
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="Hydration"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-        <!-- Barre de Progression verticale -->
-        <com.codingweeks.fitnessapp.CustomProgressBarHydratation
-            android:id="@+id/customProgressBarHydratation"
-            android:layout_width="57dp"
-            android:layout_height="300dp"
-            android:layout_gravity="center_vertical" />
+        </LinearLayout>
 
     </LinearLayout>
 
