@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
         int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", 0);
         int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
-        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 0);
+        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 1000);
         int steps = sharedPreferences.getInt("Steps", 0);
         int bmi = sharedPreferences.getInt("BMI",0);
 
