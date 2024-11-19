@@ -49,10 +49,6 @@
             android:name=".SportSelectionActivity"
             android:exported="false">
         </activity>
-        <activity
-            android:name=".SportSelectionActivity"
-            android:exported="true">
-        </activity>
     </application>
 
 </manifest>
