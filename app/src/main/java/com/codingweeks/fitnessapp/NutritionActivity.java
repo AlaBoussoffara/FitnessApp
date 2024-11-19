@@ -84,7 +84,7 @@ public class NutritionActivity extends AppCompatActivity {
                 List<String> filteredSuggestions = new ArrayList<>();
 
                 for (String suggestion : suggestions) {
-                    if (suggestion.toLowerCase().startsWith(input)) {
+                    if (suggestion.toLowerCase().contains(input)) {
                         filteredSuggestions.add(suggestion);
                     }
                 }
@@ -92,41 +92,50 @@ public class NutritionActivity extends AppCompatActivity {
 
                 ArrayAdapter<String> adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
                 editTextFood.setAdapter(adapter);
+
             }
 
             @Override
             public void afterTextChanged(Editable editable) {}
         });
 
+
         Button button =findViewById(R.id.Button);
         button.setOnClickListener(v -> {
             inputFood = editTextFood.getText().toString();
-            inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
+            if(!inputFood.equals("")&&!editTextQuantity.getText().toString().equals("")){
+                inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
 
-            readJson();
+                readJson();
 
-            caloriesIntake =caloriesFood+ caloriesIntake;
-            proteinIntake = proteinIntake +proteinFood;
-            carbsIntake = carbsIntake +carbsFood;
-            fatIntake = fatIntake +fatFood;
+                caloriesIntake =caloriesFood+ caloriesIntake;
+                proteinIntake = proteinIntake +proteinFood;
+                carbsIntake = carbsIntake +carbsFood;
+                fatIntake = fatIntake +fatFood;
 
 
-            customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake,2000);
-            customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake,2000);
-            customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake,2000);
-            customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake,2000);
+                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake,2000);
+                customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake,2000);
+                customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake,2000);
+                customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake,2000);
 
-            SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
-            SharedPreferences.Editor editor = sharedPreferences.edit();
+                SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
 
-            editor.putInt("CaloriesIntake", caloriesIntake);
-            editor.putInt("ProteinIntake", proteinIntake);
-            editor.putInt("CarbsIntake", carbsIntake);
-            editor.putInt("FatIntake", fatIntake);
-            editor.apply();
+                editor.putInt("CaloriesIntake", caloriesIntake);
+                editor.putInt("ProteinIntake", proteinIntake);
+                editor.putInt("CarbsIntake", carbsIntake);
+                editor.putInt("FatIntake", fatIntake);
+                editor.apply();
 
-            editTextFood.setText("");
-            editTextQuantity.setText("");
+                editTextFood.setText("");
+                editTextQuantity.setText("");
+
+
+            }
+            else{
+                Toast.makeText(getApplicationContext(),"please enter all the fields",Toast.LENGTH_SHORT).show();
+            }
 
             });
 
