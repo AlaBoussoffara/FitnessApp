@@ -27,7 +27,7 @@
                 android:id="@+id/customProgressBar_Protein"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="3"/>
+                android:layout_weight="3" />
 
             <TextView
                 android:id="@+id/custom_bar_text_1"
