@@ -1,26 +1,66 @@
 package com.codingweeks.fitnessapp;
 
+import android.app.SearchManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        showStats();
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        showStats();
+    }
+    public void showStats(){
+        SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences sharedPreferences1 = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        int caloriesIntakeMax_Value=(int)(10*Integer.parseInt(sharedPreferences1.getString("weight",""))+6.25*Integer.parseInt(sharedPreferences1.getString("height",""))-5*sharedPreferences1.getInt("age",-1));
+        if(sharedPreferences1.getString("gender","").equals("Homme")){
+            caloriesIntakeMax_Value=caloriesIntakeMax_Value+5;
+        }
+        else{
+            caloriesIntakeMax_Value=caloriesIntakeMax_Value-161;
+        }
+        if (sharedPreferences1.getString("dietType","").equals("Bulk")){
+            caloriesIntakeMax_Value=caloriesIntakeMax_Value+350;
+        }
+        if (sharedPreferences1.getString("dietType","").equals("On Cut")){
+            caloriesIntakeMax_Value=caloriesIntakeMax_Value-350;
+        }
 
-        CustomProgressBar customProgressBar1 = findViewById(R.id.customProgressBar1);
-        customProgressBar1.setMaxProgress(2900);
-        customProgressBar1.setProgress(3559);
-        customProgressBar1.animateProgress(2000);
 
-        CustomProgressBar customProgressBar2 = findViewById(R.id.customProgressBar2);
-        customProgressBar2.setMaxProgress(1800); // Set max progress to 2900
-        customProgressBar2.setProgress(1249); // Set initial progress to 100
-        customProgressBar2.animateProgress(2000);
+
+        int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
+        int caloriesIntakeMax= sharedPreferences.getInt("CaloriesIntakeMax", caloriesIntakeMax_Value);
+        int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
+        int caloriesBurnedMax= sharedPreferences.getInt("CaloriesBurnedMax", 1500);
+        int steps = sharedPreferences.getInt("Steps", 0);
+        int bmi = sharedPreferences.getInt("BMI",(int)(Integer.parseInt(sharedPreferences1.getString("weight",""))/Math.pow(0.01*Integer.parseInt(sharedPreferences1.getString("height","")),2)));
+
+        CustomProgressBar caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
+        caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
+        caloriesIntakeProgressBar.animateProgress(0,caloriesIntake,2000);
+
+        CustomProgressBar caloriesBurnedProgressBar = findViewById(R.id.caloriesBurnedProgressBar);
+        caloriesBurnedProgressBar.setMaxProgress(caloriesBurnedMax);
+        caloriesBurnedProgressBar.animateProgress(0,caloriesBurned,2000);
+
+        TextView textViewStepsValue = findViewById(R.id.textViewStepsValue);
+        textViewStepsValue.setText(String.valueOf(steps));
+
+        TextView textViewBMIValue = findViewById(R.id.textViewBMIValue);
+        textViewBMIValue.setText(String.valueOf(bmi));
     }
     public void moreInfo(View view) {
         Intent intent = new Intent(this, MoreInfoActivity.class);
@@ -39,7 +79,12 @@ public class MainActivity extends AppCompatActivity {
         startActivity(intent);
     }
     public void fitnessNews(View view) {
+
         Intent intent = new Intent(this, FitnessNewsActivity.class);
+        startActivity(intent);
+    }
+    public void sportSelection(View view) {
+        Intent intent = new Intent(this, SportSelectionActivity.class);
         startActivity(intent);
     }
 }

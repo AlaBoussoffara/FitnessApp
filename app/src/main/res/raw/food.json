@@ -669,5 +669,575 @@
       "potassium": 1220
     },
     "tags": ["snack", "carb"]
+  },
+  {
+    "id": "big-mac",
+    "name": "Big Mac",
+    "nutrition-per-100g": {
+      "energy": 2500,
+      "protein": 12.5,
+      "fat": 18.2,
+      "saturated-fat": 4.5,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 7.3,
+      "carbohydrate": 40,
+      "sugars": 9.8,
+      "dietary-fibre": 2.1,
+      "sodium": 900,
+      "potassium": 350
+    },
+    "tags": ["burger", "beef"]
+  },
+  {
+    "id": "cheeseburger",
+    "name": "Cheeseburger",
+    "nutrition-per-100g": {
+      "energy": 2500,
+      "protein": 12.0,
+      "fat": 12.0,
+      "saturated-fat": 5.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.5,
+      "monounsaturated-fat": 4.3,
+      "carbohydrate": 29.0,
+      "sugars": 6.0,
+      "dietary-fibre": 1.5,
+      "sodium": 600,
+      "potassium": 230
+    },
+    "tags": ["burger", "beef"]
+  },
+  {
+    "id": "filet-o-fish",
+    "name": "Filet-O-Fish",
+    "nutrition-per-100g": {
+      "energy": 2100,
+      "protein": 14.0,
+      "fat": 10.0,
+      "saturated-fat": 2.5,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 4.2,
+      "carbohydrate": 27.0,
+      "sugars": 3.5,
+      "dietary-fibre": 1.0,
+      "sodium": 580,
+      "potassium": 200
+    },
+    "tags": ["fish", "sandwich"]
+  },
+  {
+    "id": "mcchicken",
+    "name": "McChicken",
+    "nutrition-per-100g": {
+      "energy": 2400,
+      "protein": 14.2,
+      "fat": 13.5,
+      "saturated-fat": 2.8,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 2.5,
+      "monounsaturated-fat": 7.3,
+      "carbohydrate": 27.8,
+      "sugars": 4.5,
+      "dietary-fibre": 2.0,
+      "sodium": 750,
+      "potassium": 280
+    },
+    "tags": ["chicken", "burger"]
+  },
+  {
+    "id": "quarter-pounder-with-cheese",
+    "name": "Quarter Pounder with Cheese",
+    "nutrition-per-100g": {
+      "energy": 2800,
+      "protein": 17.0,
+      "fat": 20.0,
+      "saturated-fat": 8.0,
+      "trans-fat": 0.3,
+      "polyunsaturated-fat": 1.2,
+      "monounsaturated-fat": 6.7,
+      "carbohydrate": 29.0,
+      "sugars": 6.0,
+      "dietary-fibre": 2.2,
+      "sodium": 950,
+      "potassium": 400
+    },
+    "tags": ["burger", "beef"]
+  },
+  {
+    "id": "double-cheeseburger",
+    "name": "Double Cheeseburger",
+    "nutrition-per-100g": {
+      "energy": 2200,
+      "protein": 16.5,
+      "fat": 14.0,
+      "saturated-fat": 5.5,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 1.1,
+      "monounsaturated-fat": 6.2,
+      "carbohydrate": 25.0,
+      "sugars": 4.5,
+      "dietary-fibre": 1.8,
+      "sodium": 800,
+      "potassium": 320
+    },
+    "tags": ["burger", "cheese"]
+  },
+  {
+    "id": "mcflurry",
+    "name": "McFlurry",
+    "nutrition-per-100g": {
+      "energy": 1600,
+      "protein": 2.0,
+      "fat": 6.5,
+      "saturated-fat": 3.5,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 0.8,
+      "monounsaturated-fat": 2.0,
+      "carbohydrate": 24.0,
+      "sugars": 22.0,
+      "dietary-fibre": 0.4,
+      "sodium": 50,
+      "potassium": 120
+    },
+    "tags": ["dessert", "ice-cream"]
+  },
+  {
+    "id": "fries",
+    "name": "Fries",
+    "nutrition-per-100g": {
+      "energy": 3200,
+      "protein": 3.0,
+      "fat": 15.0,
+      "saturated-fat": 3.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 2.0,
+      "carbohydrate": 50.0,
+      "sugars": 0.5,
+      "dietary-fibre": 3.0,
+      "sodium": 350,
+      "potassium": 300
+    },
+    "tags": ["side", "carb"]
+  },
+  {
+    "id": "mcnuggets",
+    "name": "McNuggets",
+    "nutrition-per-100g": {
+      "energy": 2500,
+      "protein": 13.0,
+      "fat": 14.0,
+      "saturated-fat": 3.0,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 2.0,
+      "monounsaturated-fat": 6.5,
+      "carbohydrate": 19.0,
+      "sugars": 1.0,
+      "dietary-fibre": 1.5,
+      "sodium": 700,
+      "potassium": 220
+    },
+    "tags": ["chicken", "snack"]
+  },
+  {
+    "id": "sundae",
+    "name": "Sundae",
+    "nutrition-per-100g": {
+      "energy": 2000,
+      "protein": 2.5,
+      "fat": 8.5,
+      "saturated-fat": 4.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.6,
+      "monounsaturated-fat": 2.5,
+      "carbohydrate": 29.0,
+      "sugars": 28.0,
+      "dietary-fibre": 0.4,
+      "sodium": 50,
+      "potassium": 120
+    },
+    "tags": ["dessert", "ice-cream"]
+  },
+  {
+    "id": "chicken-breast",
+    "name": "Chicken Breast",
+    "nutrition-per-100g": {
+      "energy": 1650,
+      "protein": 31.0,
+      "fat": 3.6,
+      "saturated-fat": 1.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.8,
+      "monounsaturated-fat": 1.2,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 60,
+      "potassium": 256
+    },
+    "tags": ["poultry", "lean"]
+  },
+  {
+    "id": "beef-steak",
+    "name": "Beef Steak",
+    "nutrition-per-100g": {
+      "energy": 2500,
+      "protein": 25.0,
+      "fat": 20.0,
+      "saturated-fat": 8.0,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 0.5,
+      "monounsaturated-fat": 9.0,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 55,
+      "potassium": 320
+    },
+    "tags": ["beef", "red-meat"]
+  },
+  {
+    "id": "pork-chops",
+    "name": "Pork Chops",
+    "nutrition-per-100g": {
+      "energy": 2200,
+      "protein": 21.0,
+      "fat": 14.0,
+      "saturated-fat": 5.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 0.8,
+      "monounsaturated-fat": 5.2,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 60,
+      "potassium": 250
+    },
+    "tags": ["pork", "red-meat"]
+  },
+  {
+    "id": "lamb",
+    "name": "Lamb",
+    "nutrition-per-100g": {
+      "energy": 2940,
+      "protein": 25.0,
+      "fat": 21.0,
+      "saturated-fat": 9.0,
+      "trans-fat": 0.3,
+      "polyunsaturated-fat": 0.5,
+      "monounsaturated-fat": 10.0,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 70,
+      "potassium": 280
+    },
+    "tags": ["lamb", "red-meat"]
+  },
+  {
+    "id": "turkey",
+    "name": "Turkey",
+    "nutrition-per-100g": {
+      "energy": 1890,
+      "protein": 29.0,
+      "fat": 7.0,
+      "saturated-fat": 2.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.5,
+      "monounsaturated-fat": 2.0,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 60,
+      "potassium": 270
+    },
+    "tags": ["poultry", "lean"]
+  },
+  {
+    "id": "duck",
+    "name": "Duck",
+    "nutrition-per-100g": {
+      "energy": 2400,
+      "protein": 19.0,
+      "fat": 17.0,
+      "saturated-fat": 5.0,
+      "trans-fat": 0.2,
+      "polyunsaturated-fat": 1.5,
+      "monounsaturated-fat": 6.5,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 60,
+      "potassium": 230
+    },
+    "tags": ["poultry", "fatty"]
+  },
+  {
+    "id": "venison",
+    "name": "Venison",
+    "nutrition-per-100g": {
+      "energy": 1580,
+      "protein": 30.0,
+      "fat": 5.0,
+      "saturated-fat": 1.5,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 2.0,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 60,
+      "potassium": 220
+    },
+    "tags": ["game-meat", "lean"]
+  },
+  {
+    "id": "goat-meat",
+    "name": "Goat Meat",
+    "nutrition-per-100g": {
+      "energy": 2100,
+      "protein": 27.0,
+      "fat": 9.0,
+      "saturated-fat": 3.5,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 3.5,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 70,
+      "potassium": 240
+    },
+    "tags": ["goat", "red-meat"]
+  },
+  {
+    "id": "rabbit",
+    "name": "Rabbit",
+    "nutrition-per-100g": {
+      "energy": 1730,
+      "protein": 33.0,
+      "fat": 7.0,
+      "saturated-fat": 2.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 2.5,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 50,
+      "potassium": 220
+    },
+    "tags": ["game-meat", "lean"]
+  },
+  {
+    "id": "bison",
+    "name": "Bison",
+    "nutrition-per-100g": {
+      "energy": 2000,
+      "protein": 28.0,
+      "fat": 10.0,
+      "saturated-fat": 3.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.2,
+      "monounsaturated-fat": 4.5,
+      "carbohydrate": 0.0,
+      "sugars": 0.0,
+      "dietary-fibre": 0.0,
+      "sodium": 50,
+      "potassium": 220
+    },
+    "tags": ["beef", "game-meat"]
+  },
+  {
+    "id": "chocolate-bar",
+    "name": "Chocolate Bar",
+    "nutrition-per-100g": {
+      "energy": 5350,
+      "protein": 7.5,
+      "fat": 30.0,
+      "saturated-fat": 18.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 11.0,
+      "carbohydrate": 60.0,
+      "sugars": 50.0,
+      "dietary-fibre": 3.0,
+      "sodium": 30,
+      "potassium": 350
+    },
+    "tags": ["chocolate", "sweets"]
+  },
+  {
+    "id": "gummy-bears",
+    "name": "Gummy Bears",
+    "nutrition-per-100g": {
+      "energy": 1500,
+      "protein": 7.0,
+      "fat": 0.1,
+      "saturated-fat": 0.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 0.0,
+      "carbohydrate": 75.0,
+      "sugars": 60.0,
+      "dietary-fibre": 0.0,
+      "sodium": 30,
+      "potassium": 100
+    },
+    "tags": ["gummy", "sweets"]
+  },
+  {
+    "id": "lollipops",
+    "name": "Lollipops",
+    "nutrition-per-100g": {
+      "energy": 1600,
+      "protein": 0.1,
+      "fat": 0.0,
+      "saturated-fat": 0.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 0.0,
+      "carbohydrate": 80.0,
+      "sugars": 75.0,
+      "dietary-fibre": 0.0,
+      "sodium": 10,
+      "potassium": 50
+    },
+    "tags": ["sweets", "hard-candy"]
+  },
+  {
+    "id": "marshmallows",
+    "name": "Marshmallows",
+    "nutrition-per-100g": {
+      "energy": 3000,
+      "protein": 3.0,
+      "fat": 0.1,
+      "saturated-fat": 0.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 0.0,
+      "carbohydrate": 75.0,
+      "sugars": 60.0,
+      "dietary-fibre": 0.0,
+      "sodium": 10,
+      "potassium": 50
+    },
+    "tags": ["marshmallow", "sweets"]
+  },
+  {
+    "id": "caramel-candy",
+    "name": "Caramel Candy",
+    "nutrition-per-100g": {
+      "energy": 3800,
+      "protein": 1.0,
+      "fat": 15.0,
+      "saturated-fat": 9.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 3.0,
+      "carbohydrate": 60.0,
+      "sugars": 50.0,
+      "dietary-fibre": 1.0,
+      "sodium": 100,
+      "potassium": 150
+    },
+    "tags": ["caramel", "sweets"]
+  },
+  {
+    "id": "cookie",
+    "name": "Cookie",
+    "nutrition-per-100g": {
+      "energy": 4500,
+      "protein": 6.0,
+      "fat": 22.0,
+      "saturated-fat": 9.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 5.0,
+      "carbohydrate": 64.0,
+      "sugars": 40.0,
+      "dietary-fibre": 2.0,
+      "sodium": 150,
+      "potassium": 100
+    },
+    "tags": ["baked", "sweets"]
+  },
+  {
+    "id": "jelly-beans",
+    "name": "Jelly Beans",
+    "nutrition-per-100g": {
+      "energy": 1300,
+      "protein": 3.0,
+      "fat": 0.1,
+      "saturated-fat": 0.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 0.0,
+      "carbohydrate": 75.0,
+      "sugars": 70.0,
+      "dietary-fibre": 0.0,
+      "sodium": 10,
+      "potassium": 50
+    },
+    "tags": ["gummy", "sweets"]
+  },
+  {
+    "id": "brownie",
+    "name": "Brownie",
+    "nutrition-per-100g": {
+      "energy": 3500,
+      "protein": 4.0,
+      "fat": 15.0,
+      "saturated-fat": 8.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 5.0,
+      "carbohydrate": 55.0,
+      "sugars": 40.0,
+      "dietary-fibre": 3.0,
+      "sodium": 100,
+      "potassium": 150
+    },
+    "tags": ["baked", "sweets"]
+  },
+  {
+    "id": "chocolate-chip-cookie",
+    "name": "Chocolate Chip Cookie",
+    "nutrition-per-100g": {
+      "energy": 4800,
+      "protein": 5.0,
+      "fat": 25.0,
+      "saturated-fat": 12.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 7.0,
+      "carbohydrate": 60.0,
+      "sugars": 45.0,
+      "dietary-fibre": 2.0,
+      "sodium": 150,
+      "potassium": 100
+    },
+    "tags": ["cookie", "chocolate", "sweets"]
+  },
+  {
+    "id": "sour-candy",
+    "name": "Sour Candy",
+    "nutrition-per-100g": {
+      "energy": 1200,
+      "protein": 1.0,
+      "fat": 0.1,
+      "saturated-fat": 0.0,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.0,
+      "monounsaturated-fat": 0.0,
+      "carbohydrate": 75.0,
+      "sugars": 65.0,
+      "dietary-fibre": 0.0,
+      "sodium": 30,
+      "potassium": 60
+    },
+    "tags": ["sour", "sweets"]
   }
 ]

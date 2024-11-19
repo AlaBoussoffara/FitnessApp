@@ -8,24 +8,47 @@ import android.os.Handler;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Locale;
+
 public class StartingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_starting);
+        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
         new Handler().postDelayed(() -> {
-            SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
             boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
             if (isFirstRun) {
-                Intent intent = new Intent(this, ProfileActivity.class);
+                Intent intent = new Intent(getApplicationContext(), ProfileActivity.class);
                 startActivity(intent);
             } else{
-                Intent intent = new Intent(this, MainActivity.class);
+                String currentDate= new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Calendar.getInstance().getTime());
+                String lastRunDate = sharedPreferences.getString("lastRunDate", "");
+                if (!currentDate.equals(lastRunDate)) {
+                    editor.putString("lastRunDate", currentDate);
+                    editor.apply();
+                    ResetVariables();
+                }
+                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                 startActivity(intent);
             }
-        }, 3000);
+        }, 4000);
 
 
+    }
+    private void ResetVariables() {
+        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putInt("CaloriesIntake",0 );
+        editor.putInt("CaloriesBurned",0 );
+        editor.putInt("ProteinIntake", 0);
+        editor.putInt("CarbsIntake", 0);
+        editor.putInt("FatIntake", 0);
+        editor.putInt("Steps",0 );
+        editor.apply();
     }
 }
