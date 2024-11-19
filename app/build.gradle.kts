@@ -40,6 +40,7 @@ dependencies {
 
     // Dépendance pour OkHttp
     implementation("com.squareup.okhttp3:okhttp:4.11.0")
+    implementation ("androidx.work:work-runtime:2.8.1")
 
     implementation(libs.appcompat)
     implementation(libs.material)
