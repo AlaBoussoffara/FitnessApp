@@ -150,6 +150,10 @@ public class ProfileActivity extends AppCompatActivity {
                         int bmi = (int)(Integer.parseInt(weight)/Math.pow(0.01*Integer.parseInt(height),2));
                         editor.putInt("BMI", bmi);
 
+                        int caloriesBurnedMax = (int) (300*Integer.parseInt(activity.replace("mins", ""))/60);
+                        if (activity.contains("+")) {caloriesBurnedMax = caloriesBurnedMax + 300;}
+                        editor.putInt("CaloriesBurnedMax", caloriesBurnedMax);
+
                         editor.apply();
 
                         Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
