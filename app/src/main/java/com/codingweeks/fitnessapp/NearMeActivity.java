@@ -30,10 +30,6 @@ public class NearMeActivity extends AppCompatActivity {
             Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
             mapIntent.setPackage("com.google.android.apps.maps");
             startActivity(mapIntent);
-        } else {
-            // Rediriger vers une autre activité si Google Maps n'est pas installé
-            Intent intent = new Intent(this, AlternativeActivity.class);
-            startActivity(intent);
         }
     }
 
