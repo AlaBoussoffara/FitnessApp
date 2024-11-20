@@ -2,6 +2,7 @@ package com.codingweeks.fitnessapp;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.ArrayAdapter;
@@ -75,25 +76,35 @@ public class NutritionActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, suggestions);
         editTextFood.setAdapter(adapter);
         editTextFood.addTextChangedListener(new TextWatcher() {
+            private final Handler handler = new Handler();
+            private Runnable filterRunnable;
+
             @Override
             public void beforeTextChanged(CharSequence charSequence, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence charSequence, int start, int before, int after) {
                 String input = charSequence.toString().toLowerCase();
-                List<String> filteredSuggestions = new ArrayList<>();
 
-                for (String suggestion : suggestions) {
-                    if (suggestion.toLowerCase().contains(input)) {
-                        filteredSuggestions.add(suggestion);
-                        System.out.println(input, suggestion);
-                    }
+                if (filterRunnable != null) {
+                    handler.removeCallbacks(filterRunnable);
                 }
 
+                // Ajouter un délai de 300 ms pour éviter les mises à jour inutiles
+                filterRunnable = () -> {
+                    List<String> filteredSuggestions = new ArrayList<>();
+                    for (String suggestion : suggestions) {
+                        if (suggestion.toLowerCase().contains(input)) {
+                            filteredSuggestions.add(suggestion);
+                        }
+                    }
 
-                ArrayAdapter<String> adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
-                editTextFood.setAdapter(adapter);
+                    ArrayAdapter<String> adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
+                    editTextFood.setAdapter(adapter);
 
+                };
+
+                handler.postDelayed(filterRunnable, 300);
             }
 
             @Override
