@@ -24,6 +24,9 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <!-- Première ligne : TextView + EditText -->
+
+        <!-- Deuxième ligne : TextView + EditText -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,23 +34,24 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:layout_weight="1"
+                android:layout_weight="3"
                 android:text="Food:"
                 android:textSize="16sp" />
+
             <AutoCompleteTextView
                 android:id="@+id/editText_Food"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="6"
+                android:layout_weight="1"
+                android:completionThreshold="1"
                 android:hint="Enter your food"
                 android:inputType="text"
-                android:completionThreshold="1"/>
+                android:focusable="true"
+                android:focusableInTouchMode="true"/>
         </LinearLayout>
-
-        <!-- Deuxième ligne : TextView + EditText -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -57,18 +61,18 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:layout_weight="1"
+                android:layout_weight="3"
                 android:text="Quantity:"
                 android:textSize="16sp" />
 
             <EditText
                 android:id="@+id/editText_Quantity"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="6"
+                android:layout_weight="1"
                 android:hint="Enter value here(g)"
                 android:inputType="text" />
         </LinearLayout>
