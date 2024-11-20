@@ -17,11 +17,13 @@ public class SportSelectionActivity extends AppCompatActivity {
     TextView caloriesText;
     Button saveButton, addButton;
     int nbr_minutes = 0;
-    int calories_per_hour = 0;
+    int MET1 = 0;
+    int MET2 = 0;
     int caloriesActivity;
     int caloriesBurned;
     LinearLayout cardContainer;
     CustomProgressBar customProgressBar;
+    int weightInKg=70;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,8 @@ public class SportSelectionActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         int caloriesBurnedMax = sharedPreferences.getInt("CaloriesBurnedMax", 1000);
         caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
+        String weight = sharedPreferences.getString("Weight", "70");
+        weightInKg = Integer.parseInt(weight);
 
         customProgressBar = findViewById(R.id.customProgressBar);
         customProgressBar.setMaxProgress(caloriesBurnedMax);
@@ -59,6 +63,55 @@ public class SportSelectionActivity extends AppCompatActivity {
         ArrayAdapter<String> typeAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item);
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         typeSpinner.setAdapter(typeAdapter);
+        typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedType = parent.getItemAtPosition(position).toString();
+
+                // Définir MET2 en fonction du type sélectionné
+                switch (selectedType) {
+                    case "Sprint":
+                        MET2 = 5;
+                        break;
+                    case "Trail":
+                        MET2 = 2;
+                        break;
+                    case "Butterfly":
+                        MET2 = 4;
+                        break;
+                    case "Breaststroke":
+                        MET2 = 1;
+                        break;
+                    case "Mountain Biking":
+                        MET2 = 2;
+                        break;
+                    case "Track":
+                        MET2 = 4;
+                        break;
+                    case "Vinyasa":
+                        MET2 = 1;
+                        break;
+                    case "Ashtanga":
+                        MET2 = 2;
+                        break;
+                    case "Dumbbells":
+                        MET2 = 3;
+                        break;
+                    case "Body Weight":
+                        MET2 = 2;
+                        break;
+                    default:
+                        MET2 = 0;
+                }
+                updateCalories(); // Mettre à jour les calories affichées
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                MET2 = 0; // Par défaut, pas de MET
+            }
+        });
+
 
         // Add a listener to capture selections
         sportSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -66,17 +119,17 @@ public class SportSelectionActivity extends AppCompatActivity {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selectedSport = parent.getItemAtPosition(position).toString();
                 if ("Running".equals(selectedSport)) {
-                    calories_per_hour = 800;
+                    MET1 = 7;
                 } else if ("Swimming".equals(selectedSport)) {
-                    calories_per_hour = 900;
+                    MET1 = 7;
                 } else if ("Cycling".equals(selectedSport)) {
-                    calories_per_hour = 850;
+                    MET1 = 6;
                 } else if ("Yoga".equals(selectedSport)) {
-                    calories_per_hour = 200;
+                    MET1 = 2;
                 } else if ("Weight Training".equals(selectedSport)) {
-                    calories_per_hour = 300;
+                    MET1 = 3;
                 } else {
-                    calories_per_hour = 0;
+                    MET1 = 0;
                 }
                 updateCalories();
 
@@ -227,7 +280,7 @@ public class SportSelectionActivity extends AppCompatActivity {
 
     // Method to update the displayed calories
     private void updateCalories() {
-        caloriesActivity = (calories_per_hour * nbr_minutes) / 60; // Calculation
+        caloriesActivity = ((MET1+MET2) * weightInKg * nbr_minutes) / 60; // Calculation
         caloriesText.setText("Calories burned: " + caloriesActivity);
     }
 
