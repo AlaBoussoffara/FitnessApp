@@ -85,8 +85,15 @@ public class NutritionActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int start, int before, int after) {
+                System.out.println(500);
 
                 String input = charSequence.toString().toLowerCase();
+                for (String suggestion : suggestions) {
+                    if (suggestion.toLowerCase().equals(input)) {
+                        return;
+
+                    }
+                }
 
 
                 if (filterRunnable != null) {
@@ -98,12 +105,13 @@ public class NutritionActivity extends AppCompatActivity {
                     for (String suggestion : suggestions) {
                         if (suggestion.toLowerCase().contains(input)) {
                             filteredSuggestions.add(suggestion);
+                            System.out.println(suggestion);
                         }
                     }
 
                     adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
                     editTextFood.setAdapter(adapter);
-                    if (!filteredSuggestions.isEmpty() || input.equals("")) {
+                    if (!filteredSuggestions.isEmpty() && filteredSuggestions.size()!=n) {
                         editTextFood.showDropDown();
                     } else {
                         editTextFood.dismissDropDown(); // Fermer la liste si aucune suggestion
@@ -118,22 +126,17 @@ public class NutritionActivity extends AppCompatActivity {
             public void afterTextChanged(Editable editable) {}
         });
         editTextFood.setOnItemClickListener((parent, view, position, id) -> {
-
-            String selectedItem = (String) parent.getItemAtPosition(position);
-            editTextFood.setText(selectedItem);
-            editTextFood.dismissDropDown();
-
-// Affiche l'élément sélectionné dans l'EditText
             editTextQuantity.requestFocus(); //
+            String selectedItem = (String) parent.getItemAtPosition(position);
             Toast.makeText(NutritionActivity.this, "Vous avez sélectionné : " + selectedItem, Toast.LENGTH_SHORT).show(); // Affiche un Toast pour montrer l'élément sélectionné
         });
 
 
 
-        Button button =findViewById(R.id.Button);
+        Button button =findViewById(R.id.Button_add);
         button.setOnClickListener(v -> {
             inputFood = editTextFood.getText().toString();
-            if(!inputFood.equals("") && isNumeric(editTextQuantity.getText().toString())){
+            if(!inputFood.isEmpty() && !editTextQuantity.getText().toString().isEmpty()){
                 inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
 
                 readJson();
@@ -213,17 +216,7 @@ public class NutritionActivity extends AppCompatActivity {
         }
         return stringBuilder.toString();
     }
-    private boolean isNumeric(String str) {
-        try {
-            // Essayer de convertir la chaîne en un entier (vous pouvez aussi utiliser Double.parseDouble si vous voulez accepter les décimales)
-            Integer.parseInt(str);
-            return true;
-        } catch (NumberFormatException e) {
-            System.out.println(40);
-            return false;
-        }
 
-    }
 
     public void readJson() {
         try {
