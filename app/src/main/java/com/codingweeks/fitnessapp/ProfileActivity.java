@@ -133,6 +133,15 @@ public class ProfileActivity extends AppCompatActivity {
                             editor.putBoolean("isFirstRun", false);
                         }
 
+
+
+                        int bmi = (int)(Integer.parseInt(weight)/Math.pow(0.01*Integer.parseInt(height),2));
+                        editor.putInt("BMI", bmi);
+
+                        int caloriesBurnedMax = (int) (300*Integer.parseInt(activity.replace("mins", ""))/60);
+                        if (activity.contains("+")) {caloriesBurnedMax = caloriesBurnedMax + 300;}
+                        editor.putInt("CaloriesBurnedMax", caloriesBurnedMax);
+
                         int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * age);
                         if (gender.equals("Male")) {
                             caloriesIntakeMax = caloriesIntakeMax + 5;
@@ -145,14 +154,8 @@ public class ProfileActivity extends AppCompatActivity {
                         if (dietType.equals("On Cut")) {
                             caloriesIntakeMax = caloriesIntakeMax - 350;
                         }
+                        caloriesIntakeMax+=caloriesBurnedMax;
                         editor.putInt("CaloriesIntakeMax", caloriesIntakeMax);
-
-                        int bmi = (int)(Integer.parseInt(weight)/Math.pow(0.01*Integer.parseInt(height),2));
-                        editor.putInt("BMI", bmi);
-
-                        int caloriesBurnedMax = (int) (300*Integer.parseInt(activity.replace("mins", ""))/60);
-                        if (activity.contains("+")) {caloriesBurnedMax = caloriesBurnedMax + 300;}
-                        editor.putInt("CaloriesBurnedMax", caloriesBurnedMax);
 
                         editor.apply();
 
