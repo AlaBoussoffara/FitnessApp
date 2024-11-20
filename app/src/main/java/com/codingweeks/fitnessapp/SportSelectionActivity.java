@@ -30,7 +30,7 @@ public class SportSelectionActivity extends AppCompatActivity {
 
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        int caloriesBurnedMax = sharedPreferences.getInt("caloriesBurnedMax", 1000);
+        int caloriesBurnedMax = sharedPreferences.getInt("CaloriesBurnedMax", 1000);
         caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
 
         customProgressBar = findViewById(R.id.customProgressBar);
