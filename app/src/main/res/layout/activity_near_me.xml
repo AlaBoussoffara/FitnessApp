@@ -1,70 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".NearMeActivity">
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <!-- Titre Near Me -->
+    <!-- Titre -->
     <TextView
-        android:id="@+id/textView1"
-        android:layout_width="wrap_content"
+        android:id="@+id/title"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Near Me"
-        android:textSize="30sp"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="@android:color/black"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVertical_bias="0.05" />
-
-    <!-- Fragment pour la carte -->
-    <fragment
-        android:id="@+id/map"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/textView1"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/buttonLayout" />
-
-    <LinearLayout
-        android:id="@+id/buttonLayout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center"
-        android:padding="16dp"
-        app:layout_constraintTop_toBottomOf="@id/map"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+        android:paddingBottom="16dp" />
+
+    <!-- Texte motivant -->
+    <TextView
+        android:id="@+id/motivational_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Looking for a way to improve your health and fitness? You're in the right place! Find a nearby gym to boost your strength, a park to unwind and enjoy the outdoors, or a supermarket to stock up on healthy food and proteins. Start your journey today and make the first step towards a healthier, stronger you!"
+        android:textSize="16sp"
+        android:lineSpacingExtra="6dp"
+        android:gravity="center"
+        android:paddingBottom="24dp" />
+
+    <!-- Boutons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
 
         <Button
-            android:id="@+id/sports_button"
-            android:layout_width="0dp"
+            android:id="@+id/btn_supermarket"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Salles de sport" />
-
-
-        <Button
-            android:id="@+id/parks_button"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Parcs" />
+            android:layout_marginBottom="16dp"
+            android:text="Find Supermarkets" />
 
         <Button
-            android:id="@+id/supermarkets_button"
-            android:layout_width="0dp"
+            android:id="@+id/btn_gym"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Supermarchés" />
+            android:layout_marginBottom="16dp"
+            android:text="Find Gyms" />
+
+        <Button
+            android:id="@+id/btn_parks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Find Parks" />
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
