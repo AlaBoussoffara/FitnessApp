@@ -18,9 +18,9 @@ public class NearMeActivity extends AppCompatActivity {
         Button btnGym = findViewById(R.id.btn_gym);
         Button btnParks = findViewById(R.id.btn_parks);
 
-        btnSupermarket.setOnClickListener(v -> openMapsWithQuery("supermarket near me"));
-        btnGym.setOnClickListener(v -> openMapsWithQuery("gym near me"));
-        btnParks.setOnClickListener(v -> openMapsWithQuery("parks near me"));
+        btnSupermarket.setOnClickListener(v -> openMapsWithQuery("supermarket"));
+        btnGym.setOnClickListener(v -> openMapsWithQuery("gym"));
+        btnParks.setOnClickListener(v -> openMapsWithQuery("parks"));
     }
 
     private void openMapsWithQuery(String query) {
