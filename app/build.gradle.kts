@@ -37,6 +37,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.9.0")
     implementation("com.google.android.gms:play-services-maps:18.1.0")
+    implementation ("org.osmdroid:osmdroid-android:6.1.10")
 
     // Dépendance pour OkHttp
     implementation("com.squareup.okhttp3:okhttp:4.11.0")

@@ -17,6 +17,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FitnessApp"
         tools:targetApi="31">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="VOTRE_CLE_API" />
         <activity
             android:name=".StartingActivity"
             android:exported="true">
@@ -46,6 +49,9 @@
             android:exported="true"/>
         <activity
             android:name=".SportSelectionActivity"
+            android:exported="true"/>
+        <activity
+            android:name=".AlternativeActivity"
             android:exported="true">
         </activity>
     </application>
