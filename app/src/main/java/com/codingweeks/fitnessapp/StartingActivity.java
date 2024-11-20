@@ -43,10 +43,10 @@ public class StartingActivity extends AppCompatActivity {
             }
         }, 4000);
 
-        scheduleNotificationForHour(9);
-        scheduleNotificationForHour(13);
-        scheduleNotificationForHour(17);
-        scheduleNotificationForHour(21);
+        scheduleNotificationForHour(10);
+        scheduleNotificationForHour(14);
+        scheduleNotificationForHour(18);
+        scheduleNotificationForHour(22);
 
     }
     private void ResetVariables() {

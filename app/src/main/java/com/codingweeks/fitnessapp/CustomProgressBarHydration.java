@@ -9,7 +9,7 @@ import android.view.View;
 
 public class CustomProgressBarHydration extends View {
 
-    private int progress = 50; // Valeur de progression initiale (50%)
+    private int progress = 0; // Valeur de progression initiale (50%)
     private Paint paintProgress, paintBackground, paintGraduations, paintLines;
     private int maxProgress = 100;
 
@@ -64,7 +64,7 @@ public class CustomProgressBarHydration extends View {
     }
 
     private void drawGraduations(Canvas canvas) {
-        int[] graduationValues = {0, 25, 50, 75, 100}; // Valeurs des graduations
+        String [] graduationValues = {"Wake Up","10am", "2pm", "6pm", "10pm"}; // Valeurs des graduations
         float step = getHeight() / (float) (graduationValues.length - 1); // Distance entre graduations
 
         for (int i = 0; i < graduationValues.length; i++) {
@@ -77,15 +77,15 @@ public class CustomProgressBarHydration extends View {
             // Dessiner le texte de graduation à droite
             if(i!=0) {
                 canvas.drawText(
-                        String.valueOf(graduationValues[i]) + "%", // Le texte à dessiner
-                        getWidth() - 120, // Position X légèrement avant la fin de la vue
+                        graduationValues[i], // Le texte à dessiner
+                        getWidth() - 100, // Position X légèrement avant la fin de la vue
                         y + 25, // Position Y avec un ajustement pour centrer
                         paintGraduations
                 );
             }
             else{
                 canvas.drawText(
-                        String.valueOf(graduationValues[i]) + "%", // Le texte à dessiner
+                        graduationValues[i] , // Le texte à dessiner
                         getWidth() - 120, // Position X légèrement avant la fin de la vue
                         y - 15, // Position Y avec un ajustement pour centrer
                         paintGraduations

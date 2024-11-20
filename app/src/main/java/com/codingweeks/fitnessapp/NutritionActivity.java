@@ -87,8 +87,7 @@ public class NutritionActivity extends AppCompatActivity {
                 String input = charSequence.toString().toLowerCase();
 
                 if (filterRunnable != null) {
-                    handler.removeCallbacks(filterRunnable);
-                }
+                    handler.removeCallbacks(filterRunnable);}
 
                 // Ajouter un délai de 300 ms pour éviter les mises à jour inutiles
                 filterRunnable = () -> {
@@ -101,6 +100,9 @@ public class NutritionActivity extends AppCompatActivity {
 
                     ArrayAdapter<String> adapter = new ArrayAdapter<>(NutritionActivity.this, android.R.layout.simple_dropdown_item_1line, filteredSuggestions);
                     editTextFood.setAdapter(adapter);
+                    if (!filteredSuggestions.isEmpty()) {
+                        editTextFood.showDropDown();
+                    }
 
                 };
 
