@@ -233,25 +233,11 @@ public class SportSelectionActivity extends AppCompatActivity {
             durationText.setText("Duration: " + hourSpinner.getSelectedItem().toString());
             typeText.setText("Type: " + typeSpinner.getSelectedItem().toString());
 
-            // Add functionality to the "Add" button
-            Button addCaloriesButton = card.findViewById(R.id.add_calories_button);
-            addCaloriesButton.setOnClickListener(addView -> {
-                // Add the calories of the card's activity to the total
-                caloriesBurned += caloriesActivity;
-                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesBurned, 2000);
-                editor.putInt("CaloriesBurned", caloriesBurned);
-                editor.apply();
-
-                // Update the calories display
-                caloriesText.setText("Calories burned: " + caloriesBurned);
-            });
-
-            // Add functionality to the "Delete" button
+            // Add a button to delete the card
             Button deleteButton = card.findViewById(R.id.delete_button);
             deleteButton.setOnClickListener(deleteView -> {
                 cardContainer.removeView(card);
             });
-
             boolean cardExists = false;
             for (int i = 0; i < cardContainer.getChildCount(); i++) {
                 View existingCard = cardContainer.getChildAt(i);
@@ -269,13 +255,26 @@ public class SportSelectionActivity extends AppCompatActivity {
                     break;
                 }
             }
+            card.setOnClickListener(cardView -> {
+                // Extract the sport, duration, and type from the card
+                String sport = sportText.getText().toString().replace("Sport: ", "").trim();
+                String duration = durationText.getText().toString().replace("Duration: ", "").trim();
+                String type = typeText.getText().toString().replace("Type: ", "").trim();
 
-            // Add the card to the container if it doesn't exist already
+                // Set the selections in the spinners
+                setSpinnerSelection(sportSpinner, sport);
+                sportSpinner.post(() -> {
+                    // Set the selection for hourSpinner and typeSpinner
+                    setSpinnerSelection(hourSpinner, duration);
+                    setSpinnerSelection(typeSpinner, type);
+                });
+            });
             if (!cardExists) {
+                // If the card already exists, do not add it again
                 cardContainer.addView(card);
             }
-        });
 
+        });
     }
 
     // Method to update the displayed calories
