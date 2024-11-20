@@ -17,89 +17,40 @@ import java.util.Date;
 import java.util.Locale;
 
 public class ProfileActivity extends AppCompatActivity {
-
-    private int calculatedAge;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
+        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+
+        boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
+
         EditText FullName = findViewById(R.id.FullName);
         EditText DateOfBirth = findViewById(R.id.DateOfBirth);
         Spinner spinnerGender = findViewById(R.id.spinnerGender);
-        Spinner spinnerDietType = findViewById(R.id.spinnerDietType);
-        Spinner spinnerActivity = findViewById(R.id.spinnerActivity);
+        TextView Age = findViewById(R.id.Age);
         EditText Weight = findViewById(R.id.Weight);
         EditText Height = findViewById(R.id.Height);
-        TextView Age = findViewById(R.id.Age);
+        Spinner spinnerDietType = findViewById(R.id.spinnerDietType);
+        Spinner spinnerActivity = findViewById(R.id.spinnerActivity);
+        EditText emailField = findViewById(R.id.emailField);
         Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
-        EditText EmailField = findViewById(R.id.emailField);
 
         ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(this,
                 R.array.genders, android.R.layout.simple_spinner_item);
         spinnerGender.setAdapter(genderAdapter);
-
         ArrayAdapter<CharSequence> dietAdapter = ArrayAdapter.createFromResource(this,
                 R.array.diet_types, android.R.layout.simple_spinner_item);
         spinnerDietType.setAdapter(dietAdapter);
-
         ArrayAdapter<CharSequence> activityAdapter = ArrayAdapter.createFromResource(this,
                 R.array.Activity_types, android.R.layout.simple_spinner_item);
         spinnerActivity.setAdapter(activityAdapter);
 
-        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
-        String storedName = sharedPreferences.getString("name", "");
-        String storedGender = sharedPreferences.getString("gender", "");
-        String storedDietType = sharedPreferences.getString("dietType", "");
-        String storedWeight = sharedPreferences.getString("weight", "");
-        String storedHeight = sharedPreferences.getString("height", "");
-        String storedActivity = sharedPreferences.getString("activity", "");
-        String storedEmail = sharedPreferences.getString("email", "");
-        String storedDate = sharedPreferences.getString("date", "");
-        int storedAge = sharedPreferences.getInt("age", 0);
-
-        FullName.setText(storedName);
-        spinnerGender.setSelection(genderAdapter.getPosition(storedGender));
-        spinnerDietType.setSelection(dietAdapter.getPosition(storedDietType));
-        Weight.setText(storedWeight);
-        Height.setText(storedHeight);
-        spinnerActivity.setSelection(activityAdapter.getPosition(storedActivity));
-        EmailField.setText(storedEmail);
-        DateOfBirth.setText(storedDate);
-        if (storedAge > 0) {
-            Age.setText(String.valueOf(storedAge));
-        } else {
-            Age.setText("");
-        }
-
-
-        if (!TextUtils.isEmpty(storedDate)) {
-            try {
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-                Date date = sdf.parse(storedDate);
-                if (date != null) {
-                    Calendar birthDate = Calendar.getInstance();
-                    birthDate.setTime(date);
-
-                    Calendar today = Calendar.getInstance();
-                    calculatedAge = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
-                    if ((today.get(Calendar.MONTH) < birthDate.get(Calendar.MONTH)) ||
-                            (today.get(Calendar.MONTH) == birthDate.get(Calendar.MONTH) &&
-                                    today.get(Calendar.DAY_OF_MONTH) < birthDate.get(Calendar.DAY_OF_MONTH))) {
-                        calculatedAge--;
-                    }
-                }
-            } catch (ParseException e) {
-                e.printStackTrace();
-            }
-        }
-
-        Age.setText(storedAge > 0 ? String.valueOf(storedAge) : "");
-        DateOfBirth.setText(storedDate);
-
-
+        // Date Picker for Date of Birth
         DateOfBirth.setOnClickListener(v -> {
+
             Calendar calendar = Calendar.getInstance();
             int year = calendar.get(Calendar.YEAR);
             int month = calendar.get(Calendar.MONTH);
@@ -110,12 +61,12 @@ public class ProfileActivity extends AppCompatActivity {
                 String selectedDate = selectedDay + "/" + (selectedMonth + 1) + "/" + selectedYear;
                 DateOfBirth.setText(selectedDate);
                 Calendar today = Calendar.getInstance();
-                calculatedAge = today.get(Calendar.YEAR) - selectedYear;
+                int age = today.get(Calendar.YEAR) - selectedYear;
                 if ((today.get(Calendar.MONTH) < selectedMonth) ||
                         (today.get(Calendar.MONTH) == selectedMonth && today.get(Calendar.DAY_OF_MONTH) < selectedDay)) {
-                    calculatedAge--;
+                    age--;
                 }
-                Age.setText(String.valueOf(calculatedAge));
+                Age.setText(String.valueOf(age));
             },
                     year,
                     month,
@@ -124,54 +75,134 @@ public class ProfileActivity extends AppCompatActivity {
             datePickerDialog.show();
         });
 
-        btnSaveProfile.setOnClickListener(v -> {
-            String fullName = FullName.getText().toString().trim();
-            String gender = spinnerGender.getSelectedItem().toString();
-            String dietType = spinnerDietType.getSelectedItem().toString();
-            String weight = Weight.getText().toString().trim();
-            String height = Height.getText().toString().trim();
-            String activity = spinnerActivity.getSelectedItem().toString();
-            String email = EmailField.getText().toString().trim();
-            String dateOfBirth = DateOfBirth.getText().toString();
 
-            if (TextUtils.isEmpty(fullName)) {
-                showToast("Please enter your name");
-            } else if (calculatedAge <= 12 && calculatedAge >= 0) {
-                showToast("Sorry..You must be +12 Years old");
-            } else if (calculatedAge < 0) {
-                showToast("Please enter a valid Date of Birth");
-            } else if (gender.equals("Select your gender")) {
-                showToast("Please select a valid gender");
-            } else if (TextUtils.isEmpty(weight)) {
-                showToast("Please enter your weight");
-            } else if (TextUtils.isEmpty(height)) {
-                showToast("Please enter your height");
-            } else if (dietType.equals("Select your diet")) {
-                showToast("Please select a valid diet type");
-            } else if (activity.equals("Select your daily activity")) {
-                showToast("Please select a valid daily activity");
-            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                showToast("Invalid email");
-            } else {
-                SharedPreferences.Editor editor = sharedPreferences.edit();
-                editor.putString("name", fullName);
-                editor.putString("gender", gender);
-                editor.putString("dietType", dietType);
-                editor.putString("weight", weight);
-                editor.putString("height", height);
-                editor.putString("activity", activity);
-                editor.putString("email", email);
-                editor.putInt("age", calculatedAge);
-                editor.putString("date", dateOfBirth);
-                editor.apply();
+        btnSaveProfile.setOnClickListener(
+                v -> {
 
-                showToast("Profile saved successfully!");
-                startActivity(new Intent(ProfileActivity.this, MainActivity.class));
+                    String fullName = FullName.getText().toString().trim();
+                    String gender = spinnerGender.getSelectedItem().toString();
+                    int age = Integer.parseInt(Age.getText().toString().trim());
+                    String dietType = spinnerDietType.getSelectedItem().toString();
+                    String weight = Weight.getText().toString().trim();
+                    String height = Height.getText().toString().trim();
+                    String activity = spinnerActivity.getSelectedItem().toString();
+                    String email = emailField.getText().toString();
+
+
+                    if (fullName.isEmpty()) {
+                        Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
+
+                    } else if (age <= 12 && age >= 0) {
+                        Toast.makeText(this, "Sorry..You must be +12 Years old", Toast.LENGTH_SHORT).show();
+
+                    } else if (age < 0) {
+                        Toast.makeText(this, "Please enter a valid Date of birth", Toast.LENGTH_SHORT).show();
+
+
+                    } else if (gender.equals("Select your gender")) {
+                        Toast.makeText(this, "Please select a valid gender", Toast.LENGTH_SHORT).show();
+
+                    } else if (weight.isEmpty()) {
+                        Toast.makeText(this, "Please enter your weight", Toast.LENGTH_SHORT).show();
+
+                    } else if (height.isEmpty()) {
+                        Toast.makeText(this, "Please enter your height", Toast.LENGTH_SHORT).show();
+
+                    } else if (dietType.equals("Select your diet")) {
+                        Toast.makeText(this, "Please select a valid diet type", Toast.LENGTH_SHORT).show();
+
+                    } else if (activity.equals("Select your daily activity")) {
+                        Toast.makeText(this, "Please select a valid daily activity", Toast.LENGTH_SHORT).show();
+                    } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                        Toast.makeText(this, "Invalid email", Toast.LENGTH_SHORT).show();
+                    } else {
+
+                        Toast.makeText(this, "Profile saved successfully!", Toast.LENGTH_LONG).show();
+
+                        editor.putString("FullName", fullName);
+                        editor.putString("DateOfBirth", DateOfBirth.getText().toString());
+                        editor.putString("Gender", gender);
+                        editor.putInt("Age", age);
+                        editor.putString("Weight", weight);
+                        editor.putString("Height", height);
+                        editor.putString("DietType", dietType);
+                        editor.putString("Activity", activity);
+                        editor.putString("Email", email);
+
+                        if (isFirstRun) {
+                            editor.putBoolean("isFirstRun", false);
+                        }
+
+                        int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * age);
+                        if (gender.equals("Male")) {
+                            caloriesIntakeMax = caloriesIntakeMax + 5;
+                        } else {
+                            caloriesIntakeMax = caloriesIntakeMax - 161;
+                        }
+                        if (dietType.equals("Bulk")) {
+                            caloriesIntakeMax = caloriesIntakeMax + 350;
+                        }
+                        if (dietType.equals("On Cut")) {
+                            caloriesIntakeMax = caloriesIntakeMax - 350;
+                        }
+                        editor.putInt("CaloriesIntakeMax", caloriesIntakeMax);
+
+                        int bmi = (int)(Integer.parseInt(weight)/Math.pow(0.01*Integer.parseInt(height),2));
+                        editor.putInt("BMI", bmi);
+
+                        int caloriesBurnedMax = (int) (300*Integer.parseInt(activity.replace("mins", ""))/60);
+                        if (activity.contains("+")) {caloriesBurnedMax = caloriesBurnedMax + 300;}
+                        editor.putInt("CaloriesBurnedMax", caloriesBurnedMax);
+
+                        editor.apply();
+
+                        Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+                        startActivity(intent);
+                    }
+                }
+        );
+
+        String fullName = sharedPreferences.getString("FullName", "");
+        String dateOfBirth = sharedPreferences.getString("DateOfBirth", "");
+        String gender = sharedPreferences.getString("Gender", "");
+        String weight = sharedPreferences.getString("Weight", "");
+        String height = sharedPreferences.getString("Height", "");
+        String dietType = sharedPreferences.getString("DietType", "");
+        String activity=sharedPreferences.getString("Activity", "");
+        String email = sharedPreferences.getString("Email", "");
+
+        FullName.setText(fullName);
+        DateOfBirth.setText(dateOfBirth);
+        spinnerGender.setSelection(genderAdapter.getPosition(gender));
+        Weight.setText(weight);
+        Height.setText(height);
+        spinnerDietType.setSelection(dietAdapter.getPosition(dietType));
+        spinnerActivity.setSelection(activityAdapter.getPosition(activity));
+        emailField.setText(email);
+
+        if (!TextUtils.isEmpty(dateOfBirth)) {
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                Date date = sdf.parse(dateOfBirth);
+                if (date != null) {
+                    Calendar birthDate = Calendar.getInstance();
+                    birthDate.setTime(date);
+                    Calendar today = Calendar.getInstance();
+                    int age = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
+                    if (today.get(Calendar.MONTH) < birthDate.get(Calendar.MONTH) ||
+                            (today.get(Calendar.MONTH) == birthDate.get(Calendar.MONTH) &&
+                                    today.get(Calendar.DAY_OF_MONTH) < birthDate.get(Calendar.DAY_OF_MONTH))) {
+                        age--;
+                    }
+                    Age.setText(String.valueOf(age));
+                    editor.putInt("Age", age);
+                    editor.apply();
+                }
+            } catch (ParseException e) {
+                e.printStackTrace();
             }
-        });
-    }
-
-    private void showToast(String message) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        } else {
+            Age.setText("0");
+        }
     }
 }
