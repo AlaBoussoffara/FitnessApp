@@ -14,7 +14,6 @@ public class StartingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ResetVariables();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_starting);
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
