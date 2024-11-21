@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Looking for a way to improve your health and fitness? You're in the right place! Find a nearby gym to boost your strength, a park to unwind and enjoy the outdoors, or a supermarket to stock up on healthy food and proteins. Start your journey today and make the first step towards a healthier, stronger you!"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:lineSpacingExtra="6dp"
         android:gravity="center"
         android:paddingBottom="24dp" />
@@ -40,20 +40,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="Find Supermarkets" />
+            android:text="Find Supermarkets"
+            android:backgroundTint="#6200EE"/>
 
         <Button
             android:id="@+id/btn_gym"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="Find Gyms" />
+            android:text="Find Gyms"
+            android:backgroundTint="#6200EE"/>
 
         <Button
             android:id="@+id/btn_parks"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Find Parks" />
+            android:text="Find Parks"
+            android:backgroundTint="#6200EE"/>
     </LinearLayout>
 
 </LinearLayout>
