@@ -6,7 +6,6 @@
     android:layout_height="wrap_content"
     android:padding="16dp">
 
-    <!-- Card -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="230dp"
         android:layout_height="wrap_content"
@@ -17,44 +16,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Sport Text -->
         <TextView
             android:id="@+id/sport_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Sport"
-            android:textColor="#673AB7"
+            android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Duration Text -->
         <TextView
             android:id="@+id/duration_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Duration"
-            android:textColor="#673AB7"
+            android:textColor="@color/white"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/sport_text" />
 
-        <!-- Type Text -->
         <TextView
             android:id="@+id/type_text"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Type"
-            android:textColor="#673AB7"
+            android:textColor="@color/white"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/duration_text" />
 
-        <!-- Button Container -->
         <LinearLayout
             android:id="@+id/button_container"
             android:layout_width="0dp"
@@ -66,7 +61,6 @@
             app:layout_constraintTop_toBottomOf="@id/type_text"
             android:layout_marginTop="8dp">
 
-            <!-- Delete Button -->
             <Button
                 android:id="@+id/delete_button"
                 android:layout_width="0dp"

@@ -27,6 +27,7 @@ import java.util.List;
 
 public class NutritionActivity extends AppCompatActivity {
     int inputQuantity;
+    Boolean added=false;
     ArrayAdapter<String> adapter;
     String inputFood;
     int caloriesFood;
@@ -133,8 +134,9 @@ public class NutritionActivity extends AppCompatActivity {
 
 
 
-        Button button =findViewById(R.id.Button_add);
-        button.setOnClickListener(v -> {
+        Button button_add =findViewById(R.id.Button_add);
+        button_add.setOnClickListener(v -> {
+            added=false;
             inputFood = editTextFood.getText().toString();
             if(!inputFood.isEmpty() && !editTextQuantity.getText().toString().isEmpty()){
                 inputQuantity = Integer.parseInt(editTextQuantity.getText().toString());
@@ -161,8 +163,10 @@ public class NutritionActivity extends AppCompatActivity {
                 editor.putInt("FatIntake", fatIntake);
                 editor.apply();
 
+
                 editTextFood.setText("");
                 editTextQuantity.setText("");
+                added=true;
 
 
             }
@@ -171,6 +175,35 @@ public class NutritionActivity extends AppCompatActivity {
             }
 
             });
+        Button button_undo =findViewById(R.id.Button_undo);
+        button_undo.setOnClickListener(v -> {
+            if(added){
+            caloriesIntake =-caloriesFood+ caloriesIntake;
+            proteinIntake = proteinIntake -proteinFood;
+            carbsIntake = carbsIntake -carbsFood;
+            fatIntake = fatIntake -fatFood;
+            customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesIntake,2000);
+            customProgressBar_protein.animateProgress(customProgressBar_protein.getProgress(), proteinIntake,2000);
+            customProgressBar_carbs.animateProgress(customProgressBar_carbs.getProgress(), carbsIntake,2000);
+            customProgressBar_fat.animateProgress(customProgressBar_fat.getProgress(), fatIntake,2000);
+
+            SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+
+            editor.putInt("CaloriesIntake", caloriesIntake);
+            editor.putInt("ProteinIntake", proteinIntake);
+            editor.putInt("CarbsIntake", carbsIntake);
+            editor.putInt("FatIntake", fatIntake);
+            editor.apply();
+                added=false;}
+
+            else{
+                Toast.makeText(getApplicationContext(),"you can't undo",Toast.LENGTH_SHORT).show();
+
+            }
+
+        });
+
 
         SharedPreferences sharedPreferences= getSharedPreferences("MyPrefs", MODE_PRIVATE);
 

@@ -1239,5 +1239,138 @@
       "potassium": 60
     },
     "tags": ["sour", "sweets"]
+  },
+  {
+    "id": "margarita-pizza",
+    "name": "Pizza Margarita",
+    "nutrition-per-100g": {
+      "energy": 800,
+      "protein": 10.0,
+      "fat": 5.0,
+      "saturated-fat": 2.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 0.8,
+      "monounsaturated-fat": 2.2,
+      "carbohydrate": 30.0,
+      "sugars": 4.0,
+      "dietary-fibre": 2.5,
+      "sodium": 600,
+      "potassium": 220
+    },
+    "tags": ["pizza", "vegetarian"]
+  },
+  {
+    "id": "instant-noodles",
+    "name": "Nouilles Instantanées",
+    "nutrition-per-100g": {
+      "energy": 1800,
+      "protein": 6.0,
+      "fat": 7.5,
+      "saturated-fat": 3.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 2.0,
+      "monounsaturated-fat": 2.5,
+      "carbohydrate": 60.0,
+      "sugars": 2.0,
+      "dietary-fibre": 1.0,
+      "sodium": 1200,
+      "potassium": 90
+    },
+    "tags": ["noodles", "quick"]
+  },
+  {
+    "id": "chicken-bowl",
+    "name": "Bol de Poulet",
+    "nutrition-per-100g": {
+      "energy": 1500,
+      "protein": 20.0,
+      "fat": 5.0,
+      "saturated-fat": 1.5,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 2.5,
+      "carbohydrate": 15.0,
+      "sugars": 1.0,
+      "dietary-fibre": 3.0,
+      "sodium": 500,
+      "potassium": 350
+    },
+    "tags": ["chicken", "healthy"]
+  },
+  {
+    "id": "kebab-wrap",
+    "name": "Wrap Kebab",
+    "nutrition-per-100g": {
+      "energy": 1700,
+      "protein": 13.0,
+      "fat": 8.0,
+      "saturated-fat": 3.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.2,
+      "monounsaturated-fat": 3.8,
+      "carbohydrate": 28.0,
+      "sugars": 2.5,
+      "dietary-fibre": 2.2,
+      "sodium": 700,
+      "potassium": 150
+    },
+    "tags": ["wrap", "meat"]
+  },
+  {
+    "id": "caesar-salad",
+    "name": "Salade César",
+    "nutrition-per-100g": {
+      "energy": 650,
+      "protein": 7.0,
+      "fat": 6.0,
+      "saturated-fat": 1.5,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.8,
+      "monounsaturated-fat": 3.0,
+      "carbohydrate": 8.0,
+      "sugars": 2.0,
+      "dietary-fibre": 1.5,
+      "sodium": 400,
+      "potassium": 200
+    },
+    "tags": ["salad", "healthy"]
+  },
+  {
+    "id": "spaghetti-bolognese",
+    "name": "Spaghetti Bolognaise",
+    "nutrition-per-100g": {
+      "energy": 900,
+      "protein": 12.0,
+      "fat": 5.0,
+      "saturated-fat": 2.0,
+      "trans-fat": 0.1,
+      "polyunsaturated-fat": 1.0,
+      "monounsaturated-fat": 2.0,
+      "carbohydrate": 28.0,
+      "sugars": 3.5,
+      "dietary-fibre": 2.8,
+      "sodium": 500,
+      "potassium": 300
+    },
+    "tags": ["pasta", "meat"]
+  },
+  {
+    "id": "sushi-roll",
+    "name": "Sushi Roll",
+    "nutrition-per-100g": {
+      "energy": 700,
+      "protein": 12.0,
+      "fat": 3.0,
+      "saturated-fat": 0.5,
+      "trans-fat": 0.0,
+      "polyunsaturated-fat": 0.5,
+      "monounsaturated-fat": 1.0,
+      "carbohydrate": 25.0,
+      "sugars": 1.0,
+      "dietary-fibre": 1.0,
+      "sodium": 200,
+      "potassium": 150
+    },
+    "tags": ["sushi", "fish"]
   }
 ]

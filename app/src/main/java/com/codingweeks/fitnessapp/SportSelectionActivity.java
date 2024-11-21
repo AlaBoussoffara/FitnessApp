@@ -9,21 +9,23 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SportSelectionActivity extends AppCompatActivity {
     Spinner typeSpinner, sportSpinner, hourSpinner;
     TextView caloriesText;
-    Button saveButton, addButton;
+    Button saveButton, addButton, undoButton;
     int nbr_minutes = 0;
     int MET1 = 0;
     int MET2 = 0;
-    int caloriesActivity;
-    int caloriesBurned;
+    int caloriesActivity,caloriesBurned;
+    String selectedHour, selectedSport, selectedType;
     LinearLayout cardContainer;
     CustomProgressBar customProgressBar;
     int weightInKg=70;
+    int lastCaloriesAdded = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,7 +68,7 @@ public class SportSelectionActivity extends AppCompatActivity {
         typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedType = parent.getItemAtPosition(position).toString();
+                selectedType = parent.getItemAtPosition(position).toString();
 
                 // Définir MET2 en fonction du type sélectionné
                 switch (selectedType) {
@@ -80,6 +82,9 @@ public class SportSelectionActivity extends AppCompatActivity {
                         MET2 = 4;
                         break;
                     case "Breaststroke":
+                        MET2 = 1;
+                        break;
+                    case "Road":
                         MET2 = 1;
                         break;
                     case "Mountain Biking":
@@ -117,7 +122,7 @@ public class SportSelectionActivity extends AppCompatActivity {
         sportSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedSport = parent.getItemAtPosition(position).toString();
+                selectedSport = parent.getItemAtPosition(position).toString();
                 if ("Running".equals(selectedSport)) {
                     MET1 = 7;
                 } else if ("Swimming".equals(selectedSport)) {
@@ -169,7 +174,7 @@ public class SportSelectionActivity extends AppCompatActivity {
         hourSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String selectedHour = parent.getItemAtPosition(position).toString();
+                selectedHour = parent.getItemAtPosition(position).toString();
 
                 switch (selectedHour) {
                     case "15 minutes":
@@ -201,10 +206,31 @@ public class SportSelectionActivity extends AppCompatActivity {
             }
         });
 
+        undoButton = findViewById(R.id.undo_button);
+        undoButton.setOnClickListener(v -> {
+            if (lastCaloriesAdded > 0) {
+                // Supprimer les dernières calories ajoutées
+                caloriesBurned = Math.max(0, caloriesBurned - lastCaloriesAdded);
+
+                // Mettre à jour l'affichage
+                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesBurned, 2000);
+
+                // Réinitialiser les calories récemment ajoutées
+                lastCaloriesAdded = 0;
+
+                // Afficher un message
+                Toast.makeText(this, "Dernières calories annulées.", Toast.LENGTH_SHORT).show();
+            } else {
+                // Si aucune action à annuler
+                Toast.makeText(this, "Aucune action à annuler.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         // The add button
         addButton = findViewById(R.id.add_button);
         addButton.setOnClickListener(v -> {
             // Save the information
+            lastCaloriesAdded = caloriesActivity;
 
             // Update the total
             caloriesBurned = caloriesBurned + caloriesActivity;
@@ -269,9 +295,16 @@ public class SportSelectionActivity extends AppCompatActivity {
                     setSpinnerSelection(typeSpinner, type);
                 });
             });
-            if (!cardExists) {
+            if (!cardExists && !selectedHour.equals("Choose") && !selectedSport.equals("Choose")){
                 // If the card already exists, do not add it again
                 cardContainer.addView(card);
+            }
+            else {
+                if (cardExists) {
+                    Toast.makeText(this, "La carte existe déjà.", Toast.LENGTH_SHORT).show();
+                } else if (selectedHour.equals("Choose") || selectedSport.equals("Choose")) {
+                    Toast.makeText(this, "Veuillez sélectionner une heure et un sport.", Toast.LENGTH_SHORT).show();
+                }
             }
 
         });
