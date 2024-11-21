@@ -1,6 +1,5 @@
 package com.codingweeks.fitnessapp;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -17,19 +16,16 @@ import androidx.appcompat.app.AppCompatActivity;
 public class SportSelectionActivity extends AppCompatActivity {
     Spinner typeSpinner, sportSpinner, hourSpinner;
     TextView caloriesText;
-    Button saveButton, addButton;
+    Button saveButton, addButton, undoButton;
     int nbr_minutes = 0;
     int MET1 = 0;
     int MET2 = 0;
-    int caloriesActivity, caloriesBurned;
+    int caloriesActivity,caloriesBurned;
     String selectedHour, selectedSport, selectedType;
     LinearLayout cardContainer;
     CustomProgressBar customProgressBar;
     int weightInKg=70;
-    double intensityfactor=1.0;
-    double waterNeed;
-
-
+    int lastCaloriesAdded = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,68 +72,40 @@ public class SportSelectionActivity extends AppCompatActivity {
 
                 // Définir MET2 en fonction du type sélectionné
                 switch (selectedType) {
-                    case "Jogging":
-                        MET2 = 0;
-                        intensityfactor=1.2;
-                        break;
                     case "Sprint":
-                        intensityfactor=2.5;
                         MET2 = 5;
                         break;
                     case "Trail":
-                        intensityfactor=2.0;
                         MET2 = 2;
                         break;
-                    case "Freestyle":
-                        intensityfactor=1.5;
-                        MET2 = 0;
-                        break;
                     case "Butterfly":
-                        intensityfactor=3.0;
                         MET2 = 4;
                         break;
                     case "Breaststroke":
-                        intensityfactor=2.5;
                         MET2 = 1;
                         break;
                     case "Road":
-                        intensityfactor=1.2;
                         MET2 = 1;
                         break;
                     case "Mountain Biking":
-                        intensityfactor=2.2;
                         MET2 = 2;
                         break;
                     case "Track":
-                        intensityfactor=2.0;
                         MET2 = 4;
                         break;
-                    case "Hatha":
-                        intensityfactor=1.1;
-                        MET2 = 0;
-                        break;
                     case "Vinyasa":
-                        intensityfactor=1.8;
                         MET2 = 1;
                         break;
                     case "Ashtanga":
-                        intensityfactor=2.5;
                         MET2 = 2;
                         break;
                     case "Dumbbells":
-                        intensityfactor=2.0;
                         MET2 = 3;
                         break;
                     case "Body Weight":
-                        intensityfactor=1.5;
                         MET2 = 2;
                         break;
-                    case "Machines":
-                        intensityfactor=2.2;
-                        MET2 = 0;
-                        break;
                     default:
-                        intensityfactor=1.0;
                         MET2 = 0;
                 }
                 updateCalories(); // Mettre à jour les calories affichées
@@ -238,10 +206,31 @@ public class SportSelectionActivity extends AppCompatActivity {
             }
         });
 
+        undoButton = findViewById(R.id.undo_button);
+        undoButton.setOnClickListener(v -> {
+            if (lastCaloriesAdded > 0) {
+                // Supprimer les dernières calories ajoutées
+                caloriesBurned = Math.max(0, caloriesBurned - lastCaloriesAdded);
+
+                // Mettre à jour l'affichage
+                customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesBurned, 2000);
+
+                // Réinitialiser les calories récemment ajoutées
+                lastCaloriesAdded = 0;
+
+                // Afficher un message
+                Toast.makeText(this, "Dernières calories annulées.", Toast.LENGTH_SHORT).show();
+            } else {
+                // Si aucune action à annuler
+                Toast.makeText(this, "Aucune action à annuler.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         // The add button
         addButton = findViewById(R.id.add_button);
         addButton.setOnClickListener(v -> {
             // Save the information
+            lastCaloriesAdded = caloriesActivity;
 
             // Update the total
             caloriesBurned = caloriesBurned + caloriesActivity;
@@ -323,7 +312,6 @@ public class SportSelectionActivity extends AppCompatActivity {
 
     // Method to update the displayed calories
     private void updateCalories() {
-        waterNeed= weightInKg * 0.3 * nbr_minutes * intensityfactor/60;
         caloriesActivity = ((MET1+MET2) * weightInKg * nbr_minutes) / 60; // Calculation
         caloriesText.setText("Calories burned: " + caloriesActivity);
     }
