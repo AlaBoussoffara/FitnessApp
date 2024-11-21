@@ -14,7 +14,7 @@ public class StartingActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
+        ResetVariables();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_starting);
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
@@ -37,7 +37,7 @@ public class StartingActivity extends AppCompatActivity {
                     ResetVariables();
                 }
 
-                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                Intent intent = new Intent(getApplicationContext(), ScrollingActivity.class);
                 startActivity(intent);
             }
             finish();
@@ -68,7 +68,7 @@ public class StartingActivity extends AppCompatActivity {
             return 50;
         } else if (18<=currentHour && currentHour<22) {
             return 75;
-        } else if (22<=currentHour && currentHour<0) {
+        } else if (22<=currentHour) {
             return 100;
         } else{
             return 0;

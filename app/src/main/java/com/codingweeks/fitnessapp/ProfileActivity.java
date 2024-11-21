@@ -166,7 +166,7 @@ public class ProfileActivity extends AppCompatActivity {
                         if (activity.contains("+")) {caloriesBurnedMax = caloriesBurnedMax + 300;}
                         editor.putInt("CaloriesBurnedMax", caloriesBurnedMax);
 
-                        int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * age);
+                        int caloriesIntakeMax = (int) (10 * Integer.parseInt(weight) + 6.25 * Integer.parseInt(height) - 5 * age)+caloriesBurnedMax;
 
                         if (gender.equals("Male")) {
                             caloriesIntakeMax = caloriesIntakeMax + 5;
@@ -174,8 +174,6 @@ public class ProfileActivity extends AppCompatActivity {
                         } else {
                             caloriesIntakeMax = caloriesIntakeMax - 161;
                         }
-
-                        System.out.println( hydrationLevelMax);
                         editor.putFloat("HydrationLevelMax", hydrationLevelMax);
                         if (dietType.equals("Bulk")) {
                             caloriesIntakeMax = caloriesIntakeMax + 350;
@@ -184,10 +182,26 @@ public class ProfileActivity extends AppCompatActivity {
                             caloriesIntakeMax = caloriesIntakeMax - 350;
                         }
                         editor.putInt("CaloriesIntakeMax", caloriesIntakeMax);
+                        if (dietType=="On Cut") {
+                            int proteinIntakeMax = (int) (0.35 * caloriesIntakeMax * 0.25);
+                            editor.putInt("ProteinIntakeMax", proteinIntakeMax);
+                            int carbsIntakeMax = (int) (0.5 * caloriesIntakeMax * 0.25);
+                            editor.putInt("CarbsIntakeMax", carbsIntakeMax);
+                            int fatIntakeMax = (int) (0.15 * caloriesIntakeMax * 0.11);
+                            editor.putInt("FatIntakeMax", fatIntakeMax);
+                        }else{
+                            int proteinIntakeMax = (int) (0.33 * caloriesIntakeMax * 0.25);
+                            editor.putInt("ProteinIntakeMax", proteinIntakeMax);
+                            int carbsIntakeMax = (int) (0.5 * caloriesIntakeMax * 0.25);
+                            editor.putInt("CarbsIntakeMax", carbsIntakeMax);
+                            int fatIntakeMax = (int) (0.2 * caloriesIntakeMax * 0.11);
+                            editor.putInt("FatIntakeMax", fatIntakeMax);
+                        }
+
 
                         editor.apply();
 
-                        Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+                        Intent intent = new Intent(ProfileActivity.this, ScrollingActivity.class);
                         startActivity(intent);
                     }
                 }
@@ -201,6 +215,7 @@ public class ProfileActivity extends AppCompatActivity {
         String dietType = sharedPreferences.getString("DietType", "");
         String activity=sharedPreferences.getString("Activity", "");
         String email = sharedPreferences.getString("Email", "");
+        String favActivity = sharedPreferences.getString("FavActivity", "");
 
         FullName.setText(fullName);
         DateOfBirth.setText(dateOfBirth);
@@ -210,6 +225,7 @@ public class ProfileActivity extends AppCompatActivity {
         spinnerDietType.setSelection(dietAdapter.getPosition(dietType));
         spinnerActivity.setSelection(activityAdapter.getPosition(activity));
         emailField.setText(email);
+        spinnerFavActivity.setSelection(FavActivityAdapter.getPosition(favActivity));
         if (!TextUtils.isEmpty(dateOfBirth)) {
 
             try {

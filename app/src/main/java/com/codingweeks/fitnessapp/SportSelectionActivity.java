@@ -26,6 +26,7 @@ public class SportSelectionActivity extends AppCompatActivity {
     CustomProgressBar customProgressBar;
     int weightInKg=70;
     int lastCaloriesAdded = 0;
+    String sport, duration, type;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +35,30 @@ public class SportSelectionActivity extends AppCompatActivity {
 
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
+
+        cardContainer = findViewById(R.id.card_container);
+        String favoriteActivity = sharedPreferences.getString("FavActivity", "");
+
+        // Si l'activité favorite n'est pas vide, on vérifie si la carte existe déjà
+        if (!favoriteActivity.isEmpty()) {
+            createCardFromFavorite(favoriteActivity);  // Créer la carte si elle n'existe pas déjà
+        }
+
+        // Charger les cartes sauvegardées au démarrage
+        String savedCards = sharedPreferences.getString("SavedCards", ""); // Récupérer les cartes sauvegardées
+        if (!savedCards.isEmpty()) {
+            String[] cards = savedCards.split(";"); // Chaque carte est séparée par un point-virgule
+            for (String cardInfo : cards) {
+                String[] details = cardInfo.split(","); // Chaque détail est séparé par une virgule
+                if (details.length == 3) {
+                    String sport = details[0];
+                    String duration = details[1];
+                    String type = details[2];
+                    createCard(sport, duration, type);
+                }
+            }
+        }
+
         int caloriesBurnedMax = sharedPreferences.getInt("CaloriesBurnedMax", 1000);
         caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
         String weight = sharedPreferences.getString("Weight", "70");
@@ -41,6 +66,7 @@ public class SportSelectionActivity extends AppCompatActivity {
 
         customProgressBar = findViewById(R.id.customProgressBar);
         customProgressBar.setMaxProgress(caloriesBurnedMax);
+        customProgressBar.setOverflowColor(1);
         customProgressBar.animateProgress(0, caloriesBurned, 2000);
 
         caloriesText = findViewById(R.id.calories_text);
@@ -196,7 +222,6 @@ public class SportSelectionActivity extends AppCompatActivity {
                         nbr_minutes = 0;
                 }
                 // Update the display
-                System.out.println(nbr_minutes);
                 updateCalories();
             }
 
@@ -214,6 +239,8 @@ public class SportSelectionActivity extends AppCompatActivity {
 
                 // Mettre à jour l'affichage
                 customProgressBar.animateProgress(customProgressBar.getProgress(), caloriesBurned, 2000);
+                editor.putInt("CaloriesBurned", caloriesBurned);
+                editor.apply();
 
                 // Réinitialiser les calories récemment ajoutées
                 lastCaloriesAdded = 0;
@@ -247,23 +274,11 @@ public class SportSelectionActivity extends AppCompatActivity {
         // The save button
         saveButton = findViewById(R.id.save_button);
         saveButton.setOnClickListener(v -> {
-            // Check if a card with the same sport, duration, and type already exists
-            View card = getLayoutInflater().inflate(R.layout.card_item, cardContainer, false);
+            sport = sportSpinner.getSelectedItem().toString();
+            duration = hourSpinner.getSelectedItem().toString();
+            type = typeSpinner.getSelectedItem().toString();
 
-            // Set up the card texts
-            TextView sportText = card.findViewById(R.id.sport_text);
-            TextView durationText = card.findViewById(R.id.duration_text);
-            TextView typeText = card.findViewById(R.id.type_text);
-
-            sportText.setText("Sport: " + sportSpinner.getSelectedItem().toString());
-            durationText.setText("Duration: " + hourSpinner.getSelectedItem().toString());
-            typeText.setText("Type: " + typeSpinner.getSelectedItem().toString());
-
-            // Add a button to delete the card
-            Button deleteButton = card.findViewById(R.id.delete_button);
-            deleteButton.setOnClickListener(deleteView -> {
-                cardContainer.removeView(card);
-            });
+            // Vérifier si la carte existe déjà
             boolean cardExists = false;
             for (int i = 0; i < cardContainer.getChildCount(); i++) {
                 View existingCard = cardContainer.getChildAt(i);
@@ -274,40 +289,108 @@ public class SportSelectionActivity extends AppCompatActivity {
                 String existingType = ((TextView) existingCard.findViewById(R.id.type_text))
                         .getText().toString().replace("Type: ", "");
 
-                if (existingSport.equals(sportSpinner.getSelectedItem().toString())
-                        && existingDuration.equals(hourSpinner.getSelectedItem().toString())
-                        && existingType.equals(typeSpinner.getSelectedItem().toString())) {
+                if (existingSport.equals(sport) && existingDuration.equals(duration) && existingType.equals(type)) {
                     cardExists = true;
                     break;
                 }
             }
-            card.setOnClickListener(cardView -> {
-                // Extract the sport, duration, and type from the card
-                String sport = sportText.getText().toString().replace("Sport: ", "").trim();
-                String duration = durationText.getText().toString().replace("Duration: ", "").trim();
-                String type = typeText.getText().toString().replace("Type: ", "").trim();
 
-                // Set the selections in the spinners
-                setSpinnerSelection(sportSpinner, sport);
-                sportSpinner.post(() -> {
-                    // Set the selection for hourSpinner and typeSpinner
-                    setSpinnerSelection(hourSpinner, duration);
-                    setSpinnerSelection(typeSpinner, type);
-                });
-            });
-            if (!cardExists && !selectedHour.equals("Choose") && !selectedSport.equals("Choose")){
-                // If the card already exists, do not add it again
-                cardContainer.addView(card);
-            }
-            else {
+            if (!cardExists && !selectedHour.equals("Choose") && !selectedSport.equals("Choose")) {
+                // Créer et afficher la carte
+                createCard(sport, duration, type);
+
+                // Ajouter la carte aux SharedPreferences
+                String currentCards = sharedPreferences.getString("SavedCards", "");
+                String newCard = sport + "," + duration + "," + type;
+                if (!currentCards.isEmpty()) {
+                    currentCards += ";";
+                }
+                currentCards += newCard;
+                editor.putString("SavedCards", currentCards);
+                editor.apply();
+            } else {
                 if (cardExists) {
                     Toast.makeText(this, "La carte existe déjà.", Toast.LENGTH_SHORT).show();
                 } else if (selectedHour.equals("Choose") || selectedSport.equals("Choose")) {
                     Toast.makeText(this, "Veuillez sélectionner une heure et un sport.", Toast.LENGTH_SHORT).show();
                 }
             }
-
         });
+    }
+
+    // Crée la carte à partir de l'activité favorite
+    private void createCardFromFavorite(String favoriteActivity) {
+        String favduration = "30 minutes";
+        String favsport = favoriteActivity;
+        String favtype = "";
+        switch (favoriteActivity) {
+            case "Running":
+                favtype = "Jogging";
+                break;
+            case "Swimming":
+                favtype = "Freestyle";
+                break;
+            case "Cycling":
+                favtype = "Road";
+                break;
+            case "Yoga":
+                favtype = "Hatha";
+                break;
+            case "Weight Training":
+                favtype = "Dumbbells";
+                break;
+            default:
+        }
+        // Création de la carte avec ces informations
+        createCard(favsport, favduration, favtype);
+    }
+
+    private void createCard(final String sport, final String duration, final String type) {
+        View card = getLayoutInflater().inflate(R.layout.card_item, cardContainer, false);
+
+        // Configurer les textes
+        TextView sportText = card.findViewById(R.id.sport_text);
+        TextView durationText = card.findViewById(R.id.duration_text);
+        TextView typeText = card.findViewById(R.id.type_text);
+
+        sportText.setText("Sport: " + sport);
+        durationText.setText("Duration: " + duration);
+        typeText.setText("Type: " + type);
+
+        // Bouton de suppression
+        Button deleteButton = card.findViewById(R.id.delete_button);
+        deleteButton.setOnClickListener(deleteView -> {
+            cardContainer.removeView(card);
+
+            // Supprimer la carte des SharedPreferences
+            SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+            SharedPreferences.Editor editor = sharedPreferences.edit();
+            String savedCards = sharedPreferences.getString("SavedCards", "");
+            String cardToRemove = sport + "," + duration + "," + type;  // Pas de réaffectation ici, utilisation directe
+            savedCards = savedCards.replace(cardToRemove, "").replace(";;", ";"); // Supprimer la carte et nettoyer
+            if (savedCards.startsWith(";")) savedCards = savedCards.substring(1);
+            if (savedCards.endsWith(";")) savedCards = savedCards.substring(0, savedCards.length() - 1);
+            editor.putString("SavedCards", savedCards);
+            editor.apply();
+        });
+
+        // Ajouter l'OnClickListener pour la carte
+        card.setOnClickListener(cardView -> {
+            // Extraire les informations directement des TextViews
+            String sportValue = sportText.getText().toString().replace("Sport: ", "").trim();
+            String durationValue = durationText.getText().toString().replace("Duration: ", "").trim();
+            String typeValue = typeText.getText().toString().replace("Type: ", "").trim();
+
+            // Mettre à jour les spinners avec les informations de la carte
+            setSpinnerSelection(sportSpinner, sportValue);
+            sportSpinner.post(() -> {
+                setSpinnerSelection(hourSpinner, durationValue);
+                setSpinnerSelection(typeSpinner, typeValue);
+            });
+        });
+
+        // Ajouter la carte au conteneur
+        cardContainer.addView(card);
     }
 
     // Method to update the displayed calories
