@@ -1,18 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Primary Colors -->
-    <color name="primary">#6200ee</color> <!-- Darker Blue -->
-    <color name="primaryVariant">#0D47A1</color> <!-- Even Darker Blue -->
-    <color name="secondary">#1E88E5</color> <!-- Bright Blue -->
-    <color name="secondaryVariant">#1565C0</color> <!-- Matches Primary -->
+    <color name="primary">#023E8A</color> <!-- Darker Blue -->
+    <color name="primaryVariant">#0077B6</color> <!-- Even Darker Blue -->
+    <color name="secondary">#023E8A</color> <!-- Bright Blue -->
+    <color name="secondaryVariant">#03045E</color> <!-- Matches Primary -->
 
     <!-- Background and Surface Colors -->
-    <color name="background">#FFFFFF</color> <!-- White -->
-    <color name="surface">#ECEFF1</color> <!-- Soft Gray -->
+    <color name="background">#EDEDE9</color> <!-- White -->
+    <color name="surface">#D6CCC2</color> <!-- Soft Gray -->
 
     <!-- Error -->
     <color name="error">#D32F2F</color> <!-- Red -->
 
     <!-- Text Colors -->
-    <color name="textPrimary">#212121</color> <!-- Dark Gray -->
-    <color name="textSecondary">#757575</color> <!-- Light Gray -->
+    <color name="textPrimary">#000000</color> <!-- Dark Gray -->
+    <color name="textSecondary">#FFFFFF</color> <!-- Light Gray-->
 </resources>

@@ -24,10 +24,11 @@ public class CustomProgressBar extends View {
     private int maxProgress = 100; // Maximum progress, can be greater than 100
     private int segmentCount = 250; // Initial number of segments
 
-    private float segmentGapAngle = 1f; // Gap angle between segments
+    private float segmentGapAngle = 0f; // Gap angle between segments
     private float segmentWidth = 25f; // Segment width
     private int gradientType = 5;
     private int overflowColor = 0xFFFF0000;
+    private int textColor = 0xFF000000;
 
 
     public CustomProgressBar(Context context, @Nullable AttributeSet attrs) {
@@ -60,7 +61,7 @@ public class CustomProgressBar extends View {
 
         // Paint for the text in the center
         textPaint = new Paint();
-        textPaint.setColor(0xFF000000); // Black text
+        textPaint.setColor(textColor); // Black text
         textPaint.setAntiAlias(true);
         textPaint.setTextAlign(Paint.Align.CENTER);
 
@@ -137,6 +138,11 @@ public class CustomProgressBar extends View {
     public void setMaxProgress(int maxProgress) {
         this.maxProgress = maxProgress; // Set the max progress dynamically
         invalidate(); // Redraw the view with the updated max progress
+    }
+    public void setTextColor(int color) {
+        textColor = color;
+        textPaint.setColor(textColor);
+        invalidate();
     }
 
     public void setGradientType(int gradientType) {

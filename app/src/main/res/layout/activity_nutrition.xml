@@ -12,7 +12,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="25dp"
-        android:layout_marginTop="30dp"
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="10dp"
         android:gravity="center_horizontal"
@@ -27,55 +26,66 @@
 
         <!-- Deuxième ligne : TextView + EditText -->
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/textView5"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:text="Nutrition"
+            android:textAlignment="center"
+            android:textSize="30dp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="3"
-                android:text="Food:"
-                android:textSize="16sp" />
-
-            <AutoCompleteTextView
-                android:id="@+id/editText_Food"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:completionThreshold="1"
-                android:hint="Enter your food"
-                android:inputType="text"
-                android:focusable="true"
-                android:focusableInTouchMode="true"/>
-        </LinearLayout>
-
-        <LinearLayout
+        <TableLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="match_parent">
 
-            <TextView
+            <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="3"
-                android:text="Quantity:"
-                android:textSize="16sp" />
+                android:layout_height="match_parent" >
 
-            <EditText
-                android:id="@+id/editText_Quantity"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Food:"
+                    android:textSize="16sp" />
+
+                <AutoCompleteTextView
+                    android:id="@+id/editText_Food"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:completionThreshold="1"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:hint="Enter your food"
+                    android:inputType="text"
+                    android:textAlignment="center" />
+
+            </TableRow>
+
+            <TableRow
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Enter value here(g)"
-                android:inputType="number" />
-        </LinearLayout>
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quantity:"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/editText_Quantity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Enter value here(g)"
+                    android:inputType="number"
+                    android:textAlignment="center" />
+
+            </TableRow>
+
+        </TableLayout>
 
 
         <LinearLayout

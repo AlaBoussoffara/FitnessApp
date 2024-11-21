@@ -50,8 +50,8 @@ public class HydrationAlarmReceiver extends BroadcastReceiver {
 
         NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(context, "hydration_channel")
                 .setContentTitle("EngineerAlert:Stay Hydrated!")
-                .setContentText("I hope you've drunk "+Math.round(hydrationLevelMax/4*i * 10.0f) / 10.0f +"L")
-                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentText("You're doing great! You've had "+Math.round(hydrationLevelMax/4*i * 10.0f) / 10.0f+"L so far.\nToday's target: "+hydrationLevelMax+" L. Keep it up!" )
+                .setSmallIcon(R.mipmap.icon_round)
                 .setPriority(NotificationCompat.PRIORITY_HIGH);
 
         notificationManager.notify((int) System.currentTimeMillis(), notificationBuilder.build());

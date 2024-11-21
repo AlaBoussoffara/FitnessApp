@@ -26,7 +26,7 @@ public class CustomProgressBarHydration extends View {
     private void init() {
         // Peinture pour la barre de progression
         paintProgress = new Paint();
-        paintProgress.setColor(Color.CYAN);
+        paintProgress.setColor(0xFF90E0EF);
         paintProgress.setStyle(Paint.Style.FILL);
 
         // Peinture pour le fond
