@@ -1,5 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Primary Colors -->
+    <color name="primary">#6200ee</color> <!-- Darker Blue -->
+    <color name="primaryVariant">#0D47A1</color> <!-- Even Darker Blue -->
+    <color name="secondary">#1E88E5</color> <!-- Bright Blue -->
+    <color name="secondaryVariant">#1565C0</color> <!-- Matches Primary -->
+
+    <!-- Background and Surface Colors -->
+    <color name="background">#FFFFFF</color> <!-- White -->
+    <color name="surface">#ECEFF1</color> <!-- Soft Gray -->
+
+    <!-- Error -->
+    <color name="error">#D32F2F</color> <!-- Red -->
+
+    <!-- Text Colors -->
+    <color name="textPrimary">#212121</color> <!-- Dark Gray -->
+    <color name="textSecondary">#757575</color> <!-- Light Gray -->
 </resources>

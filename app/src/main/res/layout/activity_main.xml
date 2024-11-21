@@ -19,10 +19,12 @@
         android:onClick="profile"
         android:text="Profile"
         android:textSize="12sp"
-        app:layout_constraintBottom_toTopOf="@id/buttonNearMe"
+
+    app:layout_constraintBottom_toTopOf="@id/buttonNearMe"
         app:layout_constraintEnd_toStartOf="@+id/buttonNutrition"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cardView" />
+
 
     <Button
         android:id="@+id/buttonNutrition"
