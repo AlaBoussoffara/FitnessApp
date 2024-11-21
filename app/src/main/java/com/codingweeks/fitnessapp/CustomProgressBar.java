@@ -29,6 +29,7 @@ public class CustomProgressBar extends View {
     private int gradientType = 5;
     private int overflowColor = 0xFFFF0000;
     private int textColor = 0xFF000000;
+    private String unit="Kcal";
 
 
     public CustomProgressBar(Context context, @Nullable AttributeSet attrs) {
@@ -121,7 +122,7 @@ public class CustomProgressBar extends View {
         }
 
         // Draw the progress text in the center
-        String progressText = progress + "/" + maxProgress;
+        String progressText = progress + "/" + maxProgress+" "+unit;
         float textSize = size / 8f; // Adjust the divisor to control the text size relative to view size
         textPaint.setTextSize(textSize);
         canvas.drawText(progressText, width / 2f, height / 2f + textSize, textPaint);
@@ -169,6 +170,10 @@ public class CustomProgressBar extends View {
         }
         overflowPaint.setColor(overflowColor);
         invalidate(); // Redraw the view with the new color
+    }
+    public void setUnit(String unit) {
+        this.unit = unit;
+        invalidate();
     }
 
     private int getGradientColor(float progressRatio) {

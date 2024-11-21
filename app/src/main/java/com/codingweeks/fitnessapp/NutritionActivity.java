@@ -222,16 +222,19 @@ public class NutritionActivity extends AppCompatActivity {
 
         customProgressBar_protein.setGradientType(1);
         customProgressBar_protein.setOverflowColor(1);
+        customProgressBar_protein.setUnit("g");
         customProgressBar_protein.setMaxProgress(proteinIntakeMax);
         customProgressBar_protein.animateProgress(0, proteinIntake,2000);
 
         customProgressBar_carbs.setGradientType(0);
         customProgressBar_carbs.setOverflowColor(0);
+        customProgressBar_carbs.setUnit("g");
         customProgressBar_carbs.setMaxProgress(carbsIntakeMax);
         customProgressBar_carbs.animateProgress(0, carbsIntake,2000);
 
         customProgressBar_fat.setGradientType(2);
         customProgressBar_fat.setOverflowColor(2);
+        customProgressBar_fat.setUnit("g");
         customProgressBar_fat.setMaxProgress(fatIntakeMax);
         customProgressBar_fat.animateProgress(0, fatIntake,2000);
 

@@ -196,18 +196,21 @@ public class ScrollingActivity extends AppCompatActivity {
 
         customProgressBarProtein.setMaxProgress(proteinIntakeMax);
         customProgressBarProtein.setTextColor(0xFFFFFFFF);
+        customProgressBarProtein.setUnit("g");
         customProgressBarProtein.setGradientType(1);
         customProgressBarProtein.setOverflowColor(1);
         customProgressBarProtein.animateProgress(0, proteinIntake, 2000);
 
         customProgressBarCarbs.setMaxProgress(carbsIntakeMax);
         customProgressBarCarbs.setTextColor(0xFFFFFFFF);
+        customProgressBarCarbs.setUnit("g");
         customProgressBarCarbs.setGradientType(0);
         customProgressBarCarbs.setOverflowColor(0);
         customProgressBarCarbs.animateProgress(0, carbsIntake, 2000);
 
         customProgressBarFat.setMaxProgress(fatIntakeMax);
         customProgressBarFat.setTextColor(0xFFFFFFFF);
+        customProgressBarFat.setUnit("g");
         customProgressBarFat.setGradientType(2);
         customProgressBarFat.setOverflowColor(2);
         customProgressBarFat.animateProgress(0, fatIntake, 2000);
