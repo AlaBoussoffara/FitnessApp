@@ -124,7 +124,6 @@
             android:padding="12dp"
             android:layout_marginBottom="8dp" />
 
-        <!-- Diet Type -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -148,6 +147,18 @@
 
         <Spinner
             android:id="@+id/spinnerActivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="0dp"
+            android:text="Favourite Activity"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <Spinner
+            android:id="@+id/spinnerFavActivity"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp" />

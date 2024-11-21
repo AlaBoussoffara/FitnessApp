@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFFFFF"
     tools:context=".StartingActivity">
 
 
@@ -14,9 +15,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="88dp"
         android:text="Welcome to your fitness hub!"
-        android:textColor="#640404"
+        android:textColor="#F82929"
         android:textSize="24sp"
         android:textStyle="bold|italic"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -27,7 +29,7 @@
         android:layout_width="181dp"
         android:layout_height="161dp"
         android:layout_marginTop="108dp"
-        android:indeterminateTint="#1F247C"
+        android:indeterminateTint="@color/design_default_color_primary_variant"
         android:progressTint="#FDFDFD"
         app:layout_constraintBottom_toTopOf="@+id/textView2"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -42,7 +44,7 @@
         android:layout_marginTop="224dp"
         android:gravity="center_horizontal"
         android:text="Let’s 'Supélec'-trify your goals, engineer powerful results, and energize every step of your journey."
-        android:textColor="#640404"
+        android:textColor="#F82929"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -56,7 +58,7 @@
         android:layout_marginTop="44dp"
         android:gravity="center_horizontal"
         android:text="Together, we’ll transform challenges into achievements and aspirations into reality!"
-        android:textColor="#640404"
+        android:textColor="#F82929"
         android:textSize="15sp"
         android:textStyle="italic"
         app:layout_constraintTop_toBottomOf="@+id/textView2"
