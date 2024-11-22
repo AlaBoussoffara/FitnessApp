@@ -1,5 +1,5 @@
 package com.codingweeks.fitnessapp;
-
+// Importation des bibliothèques nécessaires pour les widgets Android, gestion des préférences, etc.
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -8,26 +8,27 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.Patterns;
 import android.widget.*;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+// Activité pour gérer le profil utilisateur
 public class ProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
-
+        // Initialisation des préférences partagées pour stocker et récupérer les données utilisateur
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
+        // variable indquant si l'application est lancée pour la première fois
         boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
 
+        // Références aux widgets définis dans le fichier XML
         EditText FullName = findViewById(R.id.FullName);
         EditText DateOfBirth = findViewById(R.id.DateOfBirth);
         Spinner spinnerGender = findViewById(R.id.spinnerGender);
@@ -40,6 +41,7 @@ public class ProfileActivity extends AppCompatActivity {
         EditText emailField = findViewById(R.id.emailField);
         Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
 
+        // Configuration des adaptateurs pour les Spinners
         ArrayAdapter<CharSequence> genderAdapter = ArrayAdapter.createFromResource(this,
                 R.array.genders, android.R.layout.simple_spinner_item);
         spinnerGender.setAdapter(genderAdapter);
@@ -53,14 +55,16 @@ public class ProfileActivity extends AppCompatActivity {
                 R.array.Activity_favtypes, android.R.layout.simple_spinner_item);
         spinnerFavActivity.setAdapter(FavActivityAdapter);
 
-        // Date Picker for Date of Birth
+        // Gestionnaire de date pour la saisie de la date de naissance
         DateOfBirth.setOnClickListener(v -> {
 
+            // Initialisation avec la date actuelle
             Calendar calendar = Calendar.getInstance();
             int year = calendar.get(Calendar.YEAR);
             int month = calendar.get(Calendar.MONTH);
             int day = calendar.get(Calendar.DAY_OF_MONTH);
 
+            // Création et affichage d'un sélecteur de date
             DatePickerDialog datePickerDialog = new DatePickerDialog(
                     ProfileActivity.this,
                     (view, selectedYear, selectedMonth, selectedDay) -> {
@@ -68,14 +72,17 @@ public class ProfileActivity extends AppCompatActivity {
                         Calendar birthDate = Calendar.getInstance();
                         birthDate.set(selectedYear, selectedMonth, selectedDay);
 
+                        // Calcul de l'âge en fonction de la date actuelle
                         Calendar today = Calendar.getInstance();
                         int calculatedAge = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
 
+                        // Ajustement si l'anniversaire n'est pas encore passé cette année
                         if (today.get(Calendar.MONTH) < selectedMonth ||
                                 (today.get(Calendar.MONTH) == selectedMonth &&
                                         today.get(Calendar.DAY_OF_MONTH) < selectedDay)) {
                             calculatedAge--;
                         }
+                        // Validation de l'âge calculé
                         if (calculatedAge > 0) {
                             DateOfBirth.setText(selectedDate); // Update the date of birth
                             Age.setText(String.valueOf(calculatedAge)); // Update the age field
@@ -93,9 +100,11 @@ public class ProfileActivity extends AppCompatActivity {
         });
 
 
+        // Gestionnaire de clic pour le bouton "Enregistrer le profil"
         btnSaveProfile.setOnClickListener(
                 v -> {
 
+                    // Récupération des valeurs saisies par l'utilisateur
                     String fullName = FullName.getText().toString().trim();
                     String gender = spinnerGender.getSelectedItem().toString();
                     int age = Integer.parseInt(Age.getText().toString().trim());
@@ -107,6 +116,7 @@ public class ProfileActivity extends AppCompatActivity {
                     String favActivity = spinnerFavActivity.getSelectedItem().toString();
 
 
+                    // Validation des champs saisis
                     if (fullName.isEmpty()) {
                         Toast.makeText(this, "Please enter your name", Toast.LENGTH_SHORT).show();
 
@@ -139,6 +149,7 @@ public class ProfileActivity extends AppCompatActivity {
 
                         Toast.makeText(this, "Profile saved successfully!", Toast.LENGTH_LONG).show();
 
+                        // Enregistrement dans les préférences partagées
                         editor.putString("FullName", fullName);
                         editor.putString("DateOfBirth", DateOfBirth.getText().toString());
                         editor.putString("Gender", gender);
@@ -150,12 +161,14 @@ public class ProfileActivity extends AppCompatActivity {
                         editor.putString("FavActivity", favActivity);
                         editor.putString("Email", email);
 
+                        // Mise à jour de l'indicateur de premier lancement si nécessaire
                         if (isFirstRun) {
                             editor.putBoolean("isFirstRun", false);
                         }
 
 
 
+                        // Calculs spécifiques pour le profil de l'utilisateur
                         int bmi = (int)(Integer.parseInt(weight)/Math.pow(0.01*Integer.parseInt(height),2));
                         editor.putInt("BMI", bmi);
                         float hydrationLevelMax=Math.round(Integer.parseInt(weight)*0.3)/10;
@@ -207,6 +220,7 @@ public class ProfileActivity extends AppCompatActivity {
                 }
         );
 
+        // Récupération des valeurs enregistrées dans les préférences partagées
         String fullName = sharedPreferences.getString("FullName", "");
         String dateOfBirth = sharedPreferences.getString("DateOfBirth", "");
         String gender = sharedPreferences.getString("Gender", "");
@@ -217,6 +231,7 @@ public class ProfileActivity extends AppCompatActivity {
         String email = sharedPreferences.getString("Email", "");
         String favActivity = sharedPreferences.getString("FavActivity", "");
 
+        // Affichage des données dans les widgets correspondants
         FullName.setText(fullName);
         DateOfBirth.setText(dateOfBirth);
         spinnerGender.setSelection(genderAdapter.getPosition(gender));
@@ -226,6 +241,8 @@ public class ProfileActivity extends AppCompatActivity {
         spinnerActivity.setSelection(activityAdapter.getPosition(activity));
         emailField.setText(email);
         spinnerFavActivity.setSelection(FavActivityAdapter.getPosition(favActivity));
+
+        // Vérification si la date de naissance a été renseignée
         if (!TextUtils.isEmpty(dateOfBirth)) {
 
             try {
