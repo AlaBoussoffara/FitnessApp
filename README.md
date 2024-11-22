@@ -16,9 +16,8 @@ Extern Integrations :
 -Google Maps
 -Food JSON File
 
-Application Architecture:
-![alt text](image.png)
-
+Application Architecture:\n
+![alt text](image-1.png)
 
 
 
