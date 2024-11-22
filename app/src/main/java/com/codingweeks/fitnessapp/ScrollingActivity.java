@@ -18,11 +18,9 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -31,17 +29,9 @@ import java.util.Calendar;
 
 public class ScrollingActivity extends AppCompatActivity {
 
-    private AppBarLayout appBarLayout;
-    private CollapsingToolbarLayout collapsingToolbarLayout;
-    private Toolbar toolbar;
-
     // ProgressBars in the Toolbar (TableLayout)
     private CustomProgressBar caloriesIntakeProgressBar;
     private CustomProgressBar caloriesBurnedProgressBar;
-
-    // TextViews in the Toolbar (TableRow)
-    private TextView textViewCaloriesIntake;
-    private TextView textViewCaloriesBurned;
 
     // ProgressBars and TextViews in Expanded Section
     private CustomProgressBar customProgressBarProtein;
@@ -49,6 +39,7 @@ public class ScrollingActivity extends AppCompatActivity {
     private CustomProgressBar customProgressBarFat;
     private CustomProgressBarHydration customProgressBarHydration;
 
+    //textViews in Expanded Section
     private TextView customBarTextProtein;
     private TextView customBarTextCarbs;
     private TextView customBarTextFat;
@@ -65,20 +56,14 @@ public class ScrollingActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_scrolling);
 
-        // Initialize AppBarLayout and Toolbar
-        appBarLayout = findViewById(R.id.app_bar);
-        collapsingToolbarLayout = findViewById(R.id.toolbar_layout);
-        toolbar = findViewById(R.id.toolbar);
+        // Initialize AppBarLayout
+        AppBarLayout appBarLayout1 = findViewById(R.id.app_bar);
         // Set AppBarLayout initially collapsed
-        appBarLayout.setExpanded(false, false);
+        appBarLayout1.setExpanded(false, false);
 
         // Initialize ProgressBars in the Toolbar
         caloriesIntakeProgressBar = findViewById(R.id.caloriesIntakeProgressBar);
         caloriesBurnedProgressBar = findViewById(R.id.caloriesBurnedProgressBar);
-
-        // Initialize TextViews in the Toolbar
-        textViewCaloriesIntake = findViewById(R.id.textViewCaloriesIntake);
-        textViewCaloriesBurned = findViewById(R.id.textViewCaloriesBurned);
 
         // Initialize ProgressBars in the Expanded Section
         customProgressBarProtein = findViewById(R.id.customProgressBar_Protein);
@@ -96,7 +81,7 @@ public class ScrollingActivity extends AppCompatActivity {
 
 
 
-        appBarLayout.addOnOffsetChangedListener((appBarLayout, verticalOffset) -> {
+        appBarLayout1.addOnOffsetChangedListener((appBarLayout, verticalOffset) -> {
             int totalScrollRange = appBarLayout.getTotalScrollRange();
             float progress = Math.abs((float) verticalOffset / totalScrollRange);
 
@@ -135,6 +120,7 @@ public class ScrollingActivity extends AppCompatActivity {
 
         checkNotificationPermission();
 
+        // Handle the back button press
         OnBackPressedCallback callback = new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -152,10 +138,6 @@ public class ScrollingActivity extends AppCompatActivity {
 
         // Add the callback to the OnBackPressedDispatcher
         getOnBackPressedDispatcher().addCallback(this, callback);
-        SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
-
-
-        float hydrationLevelMax = sharedPreferences.getFloat("HydrationLevelMax", 0);
 
         scheduleNotificationForHour(10);
         scheduleNotificationForHour(14);
@@ -171,7 +153,7 @@ public class ScrollingActivity extends AppCompatActivity {
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
 
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
-        int caloriesIntakeMax = sharedPreferences.getInt("CaloriesIntakeMax", 0);
+        int caloriesIntakeMax = sharedPreferences.getInt("CaloriesIntakeMax", 2000);
         int caloriesBurned = sharedPreferences.getInt("CaloriesBurned", 0);
         int caloriesBurnedMax = sharedPreferences.getInt("CaloriesBurnedMax", 1000);
         int hydrationLevel = sharedPreferences.getInt("HydrationLevel", 0);
@@ -245,6 +227,7 @@ public class ScrollingActivity extends AppCompatActivity {
         Intent intent = new Intent(this, SportSelectionActivity.class);
         startActivity(intent);
     }
+    // Method to check if the app has notification permission
     private void checkNotificationPermission() {
         // Check if permission is granted
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -270,6 +253,7 @@ public class ScrollingActivity extends AppCompatActivity {
         }
     }
 
+    // Method to schedule notifications for specific hours
     public void scheduleNotificationForHour(int targetTime) {
         AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
         Calendar calendar = Calendar.getInstance();
@@ -283,8 +267,6 @@ public class ScrollingActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = SharedPreferences.edit();
         editor.putInt("lastNotificationHour", targetTime);
         editor.apply();
-        float hydrationLevelMax = SharedPreferences.getFloat("HydrationLevelMax", 0);
-        System.out.println(targetTime);
         Intent intent = new Intent(this, HydrationAlarmReceiver.class);
         PendingIntent pendingIntent = PendingIntent.getBroadcast(
                 this, targetTime, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
