@@ -151,6 +151,7 @@ public class ScrollingActivity extends AppCompatActivity {
     }
     public void showStats() {
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
 
         int caloriesIntake = sharedPreferences.getInt("CaloriesIntake", 0);
         int caloriesIntakeMax = sharedPreferences.getInt("CaloriesIntakeMax", 2000);
@@ -166,6 +167,11 @@ public class ScrollingActivity extends AppCompatActivity {
         int fatIntakeMax = sharedPreferences.getInt("FatIntakeMax", 100);
 
         int bmi = sharedPreferences.getInt("BMI", 0);
+
+        //save the hydration level
+        hydrationLevel = getHydrationLevel();
+        editor.putInt("HydrationLevel", hydrationLevel);
+        editor.apply();
 
         caloriesIntakeProgressBar.setMaxProgress(caloriesIntakeMax);
         caloriesIntakeProgressBar.setTextColor(0xFFFFFFFF);
@@ -275,6 +281,23 @@ public class ScrollingActivity extends AppCompatActivity {
 
 
 
+    }
+    private int getHydrationLevel() {
+        // Get Current Hour
+        Calendar calendar = Calendar.getInstance();
+        int currentHour = calendar.get(Calendar.HOUR_OF_DAY); // Heure en format 24h (0-23)
+        // Verify if the current hour is in the range (10 AM, 2 PM, 6 PM, 10 PM)
+        if (10<=currentHour && currentHour<14) {
+            return 25;
+        } else if (14<=currentHour && currentHour<18) {
+            return 50;
+        } else if (18<=currentHour && currentHour<22) {
+            return 75;
+        } else if (22<=currentHour) {
+            return 100;
+        } else{
+            return 0;
+        }
     }
 
 

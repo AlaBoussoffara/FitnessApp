@@ -19,11 +19,6 @@ public class StartingActivity extends AppCompatActivity {
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
-        //save the hydration level
-        int hydrationLevel = getHydrationLevel();
-        editor.putInt("HydrationLevel", hydrationLevel);
-        editor.apply();
-
         // Delay for 4 seconds before starting the main activity
         new Handler().postDelayed(() -> {
             // boolean to detect first run
@@ -48,7 +43,6 @@ public class StartingActivity extends AppCompatActivity {
 
 
     }
-
     private void ResetVariables() {
         SharedPreferences sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
@@ -60,24 +54,6 @@ public class StartingActivity extends AppCompatActivity {
         editor.putInt("Steps", 0);
         editor.apply();
     }
-    private int getHydrationLevel() {
-        // Get Current Hour
-        Calendar calendar = Calendar.getInstance();
-        int currentHour = calendar.get(Calendar.HOUR_OF_DAY); // Heure en format 24h (0-23)
-        // Verify if the current hour is in the range (10 AM, 2 PM, 6 PM, 10 PM)
-        if (10<=currentHour && currentHour<14) {
-            return 25;
-        } else if (14<=currentHour && currentHour<18) {
-            return 50;
-        } else if (18<=currentHour && currentHour<22) {
-            return 75;
-        } else if (22<=currentHour) {
-            return 100;
-        } else{
-            return 0;
-        }
-    }
-
 }
 
 
