@@ -20,4 +20,9 @@ This project is a hands-on exploration of healthcare management functionalities 
 - **Food JSON File**  
 
 ## Application Architecture  
-![Application Architecture](image-1.png)  
+-![Application Architecture](image-1.png) 
+
+
+
+## Presentation Slides
+![Application Architecture](https://gitlab-student.centralesupelec.fr/ala.boussoffara/fitness-app/-/blob/main/Pr%C3%A9sentation__1_.pdf)
