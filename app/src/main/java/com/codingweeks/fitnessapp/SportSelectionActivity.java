@@ -247,10 +247,10 @@ public class SportSelectionActivity extends AppCompatActivity {
                 lastCaloriesAdded = 0;
 
                 // Afficher un message à l'utilisateur pour confirmer l'annulation
-                Toast.makeText(this, "Dernières calories annulées.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Last calories canceled", Toast.LENGTH_SHORT).show();
             } else {
                 // Si aucune action n'a été effectuée auparavant, informer l'utilisateur
-                Toast.makeText(this, "Aucune action à annuler.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "No action to undo.", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -316,11 +316,11 @@ public class SportSelectionActivity extends AppCompatActivity {
             } else {
                 // Si la carte existe déjà, afficher un message à l'utilisateur
                 if (cardExists) {
-                    Toast.makeText(this, "La carte existe déjà.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "The card already exists.", Toast.LENGTH_SHORT).show();
                 }
                 // Si les sélections ne sont pas valides, afficher un message d'erreu
                 else if (selectedHour.equals("Choose") || selectedSport.equals("Choose")) {
-                    Toast.makeText(this, "Veuillez sélectionner une heure et un sport.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Please select a time and a sport.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
