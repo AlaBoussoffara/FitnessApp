@@ -1,23 +1,23 @@
-Welcome to HealthCs Application! This project is a hands-on exploration of healthcare management functionalities within a console-based environment. Developed for a college exam, this application showcases key concepts of Java programming and object-oriented design while simulating the essential features of a health and wellness platform.
+# HealthCs Application  
 
-Main Features:
--User Profile
--Nutrition calculator
--Near Me 
--Sports Selection
--Fitness News
+**Welcome to HealthCs Application!**  
+This project is a hands-on exploration of healthcare management functionalities within a console-based environment. Developed for a college exam, the application demonstrates key concepts of **Java programming** and **object-oriented design** while simulating essential features of a health and wellness platform.  
 
-Technologies Used:
--Java
--Object-Oriented Programming (OOP) principles
+## Main Features  
+- **User Profile**  
+- **Nutrition Calculator**  
+- **Near Me**  
+- **Sports Selection**  
+- **Fitness News**  
 
-Extern Integrations :
--Google Actualities
--Google Maps
--Food JSON File
+## Technologies Used  
+- **Java**  
+- **Object-Oriented Programming (OOP) Principles**  
 
-Application Architecture:\n
-![alt text](image-1.png)
+## External Integrations  
+- **Google Actualities**  
+- **Google Maps**  
+- **Food JSON File**  
 
-
-
+## Application Architecture  
+![Application Architecture](image-1.png)  
