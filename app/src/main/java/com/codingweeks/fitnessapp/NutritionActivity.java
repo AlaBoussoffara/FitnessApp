@@ -96,9 +96,8 @@ public class NutritionActivity extends AppCompatActivity {
                     }
                 }
 
-
                 if (filterRunnable != null) {
-                    handler.removeCallbacks(filterRunnable);}
+                    handler.removeCallbacks(filterRunnable);}//annuler le traitemment si filterrunnable s'execute encore
 
                 // Ajouter un délai de 300 ms pour éviter les mises à jour inutiles
                 filterRunnable = () -> {
@@ -115,7 +114,7 @@ public class NutritionActivity extends AppCompatActivity {
                     if (!filteredSuggestions.isEmpty() && filteredSuggestions.size()!=n) {
                         editTextFood.showDropDown();
                     } else {
-                        editTextFood.dismissDropDown(); // Fermer la liste si aucune suggestion
+                        editTextFood.dismissDropDown();
                     }
 
                 };
@@ -239,6 +238,7 @@ public class NutritionActivity extends AppCompatActivity {
         customProgressBar_fat.animateProgress(0, fatIntake,2000);
 
     }
+    // convertire un texte brut  en un String
     public String convertStreamToString(InputStream is) {
         BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
         StringBuilder stringBuilder = new StringBuilder();
