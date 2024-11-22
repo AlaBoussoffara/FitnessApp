@@ -8,11 +8,13 @@
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context=".ScrollingActivity"
     tools:showIn="@layout/activity_scrolling">
+
     <TableLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:stretchColumns="*"
-        android:gravity="center">
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:stretchColumns="*">
 
         <!-- Row 1 -->
         <TableRow
@@ -28,9 +30,9 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:onClick="profile"
-                app:cardElevation="8dp"
                 android:stateListAnimator="@null"
-                app:cardCornerRadius="16dp">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -57,21 +59,21 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="16dp"
+                android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
                 android:onClick="nutrition"
-                app:cardElevation="8dp"
-                android:stateListAnimator="@null">
+                android:stateListAnimator="@null"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp"
-                    android:gravity="center">
+                    android:padding="16dp">
 
                     <ImageView
                         android:layout_width="80dp"
@@ -81,10 +83,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nutrition"
                         android:layout_marginTop="8dp"
-                        android:textSize="16sp"
-                        android:textColor="@color/textPrimary" />
+                        android:text="Nutrition"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="16sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </TableRow>
@@ -98,21 +100,21 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="16dp"
+                android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
                 android:onClick="sportActivities"
-                app:cardElevation="8dp"
-                android:stateListAnimator="@null">
+                android:stateListAnimator="@null"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp"
-                    android:gravity="center">
+                    android:padding="16dp">
 
                     <ImageView
                         android:layout_width="80dp"
@@ -122,31 +124,31 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sport Activities"
                         android:layout_marginTop="8dp"
-                        android:textSize="16sp"
-                        android:textColor="@color/textPrimary"/>
+                        android:text="Sport Activities"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="16sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
+                android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
                 android:onClick="nearMe"
-                android:stateListAnimator="@null">
+                android:stateListAnimator="@null"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp"
-                    android:gravity="center">
+                    android:padding="16dp">
 
                     <ImageView
                         android:layout_width="80dp"
@@ -156,10 +158,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Near Me"
                         android:layout_marginTop="8dp"
-                        android:textSize="16sp"
-                        android:textColor="@color/textPrimary" />
+                        android:text="Near Me"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="16sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </TableRow>
@@ -173,21 +175,21 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_margin="8dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
+                android:layout_weight="1"
                 android:clickable="true"
                 android:focusable="true"
                 android:onClick="fitnessNews"
-                android:stateListAnimator="@null">
+                android:stateListAnimator="@null"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="8dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp"
-                    android:gravity="center">
+                    android:padding="16dp">
 
                     <ImageView
                         android:layout_width="80dp"
@@ -197,10 +199,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fitness News"
                         android:layout_marginTop="8dp"
-                        android:textSize="16sp"
-                        android:textColor="@color/textPrimary" />
+                        android:text="Fitness News"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="16sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </TableRow>
