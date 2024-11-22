@@ -37,7 +37,8 @@
 
                 <TableLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="10dp">
 
                     <TableRow
                         android:layout_width="wrap_content"
@@ -69,8 +70,8 @@
                             android:layout_weight="1"
                             android:text="Calories Intake"
                             android:textAlignment="center"
-                            android:textSize="20sp"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary"
+                            android:textSize="20sp" />
 
                         <TextView
                             android:id="@+id/textViewCaloriesBurned"
@@ -79,8 +80,8 @@
                             android:layout_weight="1"
                             android:text="Calories Burned"
                             android:textAlignment="center"
-                            android:textSize="20sp"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary"
+                            android:textSize="20sp" />
 
                     </TableRow>
                 </TableLayout>
@@ -92,9 +93,9 @@
             <LinearLayout
                 android:id="@+id/expandedLinearLayout"
                 android:layout_width="match_parent"
-                android:layout_height="400dp"
+                android:layout_height="375dp"
                 android:layout_gravity="bottom"
-                android:layout_marginBottom="25dp"
+                android:layout_marginBottom="40dp"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -119,7 +120,7 @@
                             android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:text="BMI:"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary" />
 
                         <TextView
                             android:id="@+id/textViewBMIValue"
@@ -127,7 +128,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="10"
                             android:text=""
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -150,7 +151,7 @@
                             android:alpha="0"
                             android:gravity="center"
                             android:text="Protein"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary" />
                     </LinearLayout>
 
                     <!-- Deuxième section : barre + texte -->
@@ -174,7 +175,7 @@
                             android:alpha="0"
                             android:gravity="center"
                             android:text="Carbs"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary" />
                     </LinearLayout>
 
                     <!-- Troisième section : barre + texte -->
@@ -198,7 +199,7 @@
                             android:alpha="0"
                             android:gravity="center"
                             android:text="Fat"
-                            android:textColor="@color/textSecondary"/>
+                            android:textColor="@color/textSecondary" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -228,9 +229,9 @@
                         android:alpha="0"
                         android:gravity="center"
                         android:text="Hydration"
+                        android:textColor="@color/textSecondary"
                         android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/textSecondary"/>
+                        android:textStyle="bold" />
 
                 </LinearLayout>
             </LinearLayout>
